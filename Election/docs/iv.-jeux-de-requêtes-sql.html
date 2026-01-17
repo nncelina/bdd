@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>IV. Jeux de requêtes SQL | A Minimal Book Example</title>
+  <meta name="description" content="<p>This is a minimal example of using the bookdown package to write a book.
+The HTML output format for this example is bookdown::gitbook,
+set in the _output.yml file.</p>" />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="IV. Jeux de requêtes SQL | A Minimal Book Example" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="<p>This is a minimal example of using the bookdown package to write a book.
+The HTML output format for this example is bookdown::gitbook,
+set in the _output.yml file.</p>" />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="IV. Jeux de requêtes SQL | A Minimal Book Example" />
+  
+  <meta name="twitter:description" content="<p>This is a minimal example of using the bookdown package to write a book.
+The HTML output format for this example is bookdown::gitbook,
+set in the _output.yml file.</p>" />
+  
+
+<meta name="author" content="John Doe" />
+
+
+<meta name="date" content="2026-01-17" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="iii.-dictionnaire-des-données.html"/>
+<link rel="next" href="conclusion.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">A Minimal Book Example</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> About</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#usage"><i class="fa fa-check"></i><b>1.1</b> Usage</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#render-book"><i class="fa fa-check"></i><b>1.2</b> Render book</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#preview-book"><i class="fa fa-check"></i><b>1.3</b> Preview book</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="i.-analyse-fonctionnelle.html"><a href="i.-analyse-fonctionnelle.html"><i class="fa fa-check"></i>I. Analyse fonctionnelle</a>
+<ul>
+<li class="chapter" data-level="" data-path="i.-analyse-fonctionnelle.html"><a href="i.-analyse-fonctionnelle.html#contexte"><i class="fa fa-check"></i>1. Contexte</a></li>
+<li class="chapter" data-level="" data-path="i.-analyse-fonctionnelle.html"><a href="i.-analyse-fonctionnelle.html#besoins"><i class="fa fa-check"></i>2. Besoins</a></li>
+<li class="chapter" data-level="" data-path="i.-analyse-fonctionnelle.html"><a href="i.-analyse-fonctionnelle.html#acteurs"><i class="fa fa-check"></i>3. Acteurs</a></li>
+<li class="chapter" data-level="" data-path="i.-analyse-fonctionnelle.html"><a href="i.-analyse-fonctionnelle.html#fonctionnalités-principales"><i class="fa fa-check"></i>4. Fonctionnalités principales</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="ii.-modélisation-complète.html"><a href="ii.-modélisation-complète.html"><i class="fa fa-check"></i>II. Modélisation complète</a>
+<ul>
+<li class="chapter" data-level="" data-path="ii.-modélisation-complète.html"><a href="ii.-modélisation-complète.html#diagramme-de-contexte"><i class="fa fa-check"></i>1. Diagramme de contexte</a></li>
+<li class="chapter" data-level="" data-path="ii.-modélisation-complète.html"><a href="ii.-modélisation-complète.html#modèle-conceptuel-de-données-mcd"><i class="fa fa-check"></i>2. Modèle conceptuel de données (MCD)</a></li>
+<li class="chapter" data-level="1.4" data-path="ii.-modélisation-complète.html"><a href="ii.-modélisation-complète.html#le-mcd-a-été-obtenu-grâce-à-lapplication-looping.-il-est-joint-au-mail."><i class="fa fa-check"></i><b>1.4</b> Le MCD a été obtenu grâce à l’application <strong>Looping</strong>. Il est joint au mail.</a></li>
+<li class="chapter" data-level="" data-path="ii.-modélisation-complète.html"><a href="ii.-modélisation-complète.html#modèle-logique-de-données-mld"><i class="fa fa-check"></i>3. Modèle logique de données (MLD)</a></li>
+<li class="chapter" data-level="" data-path="ii.-modélisation-complète.html"><a href="ii.-modélisation-complète.html#modèle-physique-de-données-mpd"><i class="fa fa-check"></i>4. Modèle physique de données (MPD)</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html"><i class="fa fa-check"></i>III. Dictionnaire des données</a>
+<ul>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#découpage-géographique"><i class="fa fa-check"></i>1. Découpage géographique</a>
+<ul>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#a.-entité-region"><i class="fa fa-check"></i>a. Entité <strong>region</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#b.-entité-departement"><i class="fa fa-check"></i>b. Entité <strong>departement</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#c.-entité-commune"><i class="fa fa-check"></i>c. Entité <strong>commune</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#d.-entité-centre"><i class="fa fa-check"></i>d. Entité <strong>centre</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#election-et-organisation-du-vote"><i class="fa fa-check"></i>2. Election et organisation du vote</a>
+<ul>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#a.-entité-candidature"><i class="fa fa-check"></i>a. Entité <strong>candidature</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#b.-entité-candidat"><i class="fa fa-check"></i>b. Entité <strong>candidat</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#c.-entité-parti"><i class="fa fa-check"></i>c. Entité <strong>parti</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#acteurs-humains"><i class="fa fa-check"></i>3. Acteurs humains</a>
+<ul>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#a.-entité-electeur"><i class="fa fa-check"></i>a. Entité <strong>electeur</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#b.-entité-utilisateur"><i class="fa fa-check"></i>b. Entité <strong>utilisateur</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#c.-entité-agent_operation"><i class="fa fa-check"></i>c. Entité <strong>agent_operation</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#déroulement-du-vote"><i class="fa fa-check"></i>4. Déroulement du vote</a>
+<ul>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#a.-entité-bureau_vote"><i class="fa fa-check"></i>a. Entité <strong>bureau_vote</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#b.-entité-operation-vote"><i class="fa fa-check"></i>b. Entité <strong>operation vote</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#c.-entité-election"><i class="fa fa-check"></i>c. Entité <strong>election</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#d.-entité-participation"><i class="fa fa-check"></i>d. Entité <strong>participation</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#résultats-et-incidents"><i class="fa fa-check"></i>5. Résultats et incidents</a>
+<ul>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#a.-entité-document"><i class="fa fa-check"></i>a. Entité <strong>document</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#b.-entité-incident"><i class="fa fa-check"></i>b. Entité <strong>incident</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#c.-entité-resultat-consolide"><i class="fa fa-check"></i>c. Entité <strong>resultat consolide</strong></a></li>
+<li class="chapter" data-level="" data-path="iii.-dictionnaire-des-données.html"><a href="iii.-dictionnaire-des-données.html#d.-entité-resultat-bureau"><i class="fa fa-check"></i>d. Entité <strong>resultat bureau</strong></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html"><i class="fa fa-check"></i>IV. Jeux de requêtes SQL</a>
+<ul>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requêtes-simples"><i class="fa fa-check"></i>1. Requêtes simples</a>
+<ul>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-1-liste-des-régions"><i class="fa fa-check"></i>1.1 Requête 1 – Liste des régions</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-2-départements-dune-région-donnée"><i class="fa fa-check"></i>1.2 Requête 2 – Départements d’une région donnée</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-3-communes-dun-département-donné"><i class="fa fa-check"></i>1.3 Requête 3 – Communes d’un département donné</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-4-liste-des-bureaux-de-vote"><i class="fa fa-check"></i>1.4 Requête 4 – Liste des bureaux de vote</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-5-électeurs-dun-bureau-précis"><i class="fa fa-check"></i>1.5 Requête 5 – Électeurs d’un bureau précis</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-6-liste-des-élections"><i class="fa fa-check"></i>1.6 Requête 6 – Liste des élections</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-7-liste-des-candidats"><i class="fa fa-check"></i>1.7 Requête 7 – Liste des candidats</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-8-liste-des-partis-politiques"><i class="fa fa-check"></i>1.8 Requête 8 – Liste des partis politiques</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-9-liste-des-incidents"><i class="fa fa-check"></i>1.9 Requête 9 – Liste des incidents</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-10-liste-des-documents"><i class="fa fa-check"></i>1.10 Requête 10 – Liste des documents</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requêtes-intermédiaires"><i class="fa fa-check"></i>2. Requêtes intermédiaires</a>
+<ul>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-1-nombre-de-départements-par-région"><i class="fa fa-check"></i>2.1 Requête 1 – Nombre de départements par région</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-2-nombre-de-communes-par-département"><i class="fa fa-check"></i>2.2 Requête 2 – Nombre de communes par département</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-3-nombre-délecteurs-par-bureau"><i class="fa fa-check"></i>2.3 Requête 3 – Nombre d’électeurs par bureau</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-4-nombre-de-candidats-par-parti"><i class="fa fa-check"></i>2.4 Requête 4 – Nombre de candidats par parti</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-5-nombre-de-candidatures-par-élection"><i class="fa fa-check"></i>2.5 Requête 5 – Nombre de candidatures par élection</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-6-nombre-dincidents-par-bureau"><i class="fa fa-check"></i>2.6 Requête 6 – Nombre d’incidents par bureau</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-7-total-des-voix-par-opération-de-vote"><i class="fa fa-check"></i>2.7 Requête 7 – Total des voix par opération de vote</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-8-répartition-des-élections-par-statut"><i class="fa fa-check"></i>2.8 Requête 8 – Répartition des élections par statut</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-9-répartition-des-incidents-par-type"><i class="fa fa-check"></i>2.9 Requête 9 – Répartition des incidents par type</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-10-nombre-de-centres-par-commune"><i class="fa fa-check"></i>2.10 Requête 10 – Nombre de centres par commune</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requêtes-avancées"><i class="fa fa-check"></i>3. Requêtes avancées</a>
+<ul>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-1-total-des-voix-par-région"><i class="fa fa-check"></i>3.1 Requête 1 – Total des voix par région</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-2-classement-des-candidats-par-nombre-de-voix"><i class="fa fa-check"></i>3.2 Requête 2 – Classement des candidats par nombre de voix</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-3-nombre-délecteurs-par-bureau-1"><i class="fa fa-check"></i>3.3 Requête 3 – Nombre d’électeurs par bureau</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-4-total-des-voix-par-parti-politique"><i class="fa fa-check"></i>3.4 Requête 4 – Total des voix par parti politique</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-5-nombre-dincidents-par-région"><i class="fa fa-check"></i>3.5 Requête 5 – Nombre d’incidents par région</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-6-nombre-de-bureaux-par-type-délection"><i class="fa fa-check"></i>3.6 Requête 6 – Nombre de bureaux par type d’élection</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-7-candidats-validés"><i class="fa fa-check"></i>3.7 Requête 7 – Candidats validés</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-8-durée-des-opérations-de-vote-par-bureau"><i class="fa fa-check"></i>3.8 Requête 8 – Durée des opérations de vote par bureau</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-9-régions-sans-département"><i class="fa fa-check"></i>3.9 Requête 9 – Régions sans département</a></li>
+<li class="chapter" data-level="" data-path="iv.-jeux-de-requêtes-sql.html"><a href="iv.-jeux-de-requêtes-sql.html#requête-10-partis-sans-candidat"><i class="fa fa-check"></i>3.10 Requête 10 – Partis sans candidat</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="conclusion.html"><a href="conclusion.html"><i class="fa fa-check"></i>Conclusion</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">A Minimal Book Example</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="iv.-jeux-de-requêtes-sql" class="section level1 unnumbered hasAnchor">
+<h1>IV. Jeux de requêtes SQL<a href="iv.-jeux-de-requêtes-sql.html#iv.-jeux-de-requêtes-sql" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Le projet propose 30 requêtes SQL réparties en trois catégories :</p>
+<div id="requêtes-simples" class="section level2 unnumbered hasAnchor">
+<h2>1. Requêtes simples<a href="iv.-jeux-de-requêtes-sql.html#requêtes-simples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="requête-1-liste-des-régions" class="section level3 unnumbered hasAnchor">
+<h3>1.1 Requête 1 – Liste des régions<a href="iv.-jeux-de-requêtes-sql.html#requête-1-liste-des-régions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête affiche l’ensemble des régions enregistrées.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="iv.-jeux-de-requêtes-sql.html#cb3-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> region;</span></code></pre></div>
+</div>
+<div id="requête-2-départements-dune-région-donnée" class="section level3 unnumbered hasAnchor">
+<h3>1.2 Requête 2 – Départements d’une région donnée<a href="iv.-jeux-de-requêtes-sql.html#requête-2-départements-dune-région-donnée" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet d’obtenir les départements appartenant à une région précise.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="iv.-jeux-de-requêtes-sql.html#cb4-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb4-2"><a href="iv.-jeux-de-requêtes-sql.html#cb4-2" tabindex="-1"></a><span class="kw">FROM</span> departement</span>
+<span id="cb4-3"><a href="iv.-jeux-de-requêtes-sql.html#cb4-3" tabindex="-1"></a><span class="kw">WHERE</span> id_region <span class="op">=</span> <span class="dv">1</span>;</span></code></pre></div>
+</div>
+<div id="requête-3-communes-dun-département-donné" class="section level3 unnumbered hasAnchor">
+<h3>1.3 Requête 3 – Communes d’un département donné<a href="iv.-jeux-de-requêtes-sql.html#requête-3-communes-dun-département-donné" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête liste les communes rattachées à un département spécifique.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="iv.-jeux-de-requêtes-sql.html#cb5-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb5-2"><a href="iv.-jeux-de-requêtes-sql.html#cb5-2" tabindex="-1"></a><span class="kw">FROM</span> commune</span>
+<span id="cb5-3"><a href="iv.-jeux-de-requêtes-sql.html#cb5-3" tabindex="-1"></a><span class="kw">WHERE</span> id_departement <span class="op">=</span> <span class="dv">2</span>;</span></code></pre></div>
+</div>
+<div id="requête-4-liste-des-bureaux-de-vote" class="section level3 unnumbered hasAnchor">
+<h3>1.4 Requête 4 – Liste des bureaux de vote<a href="iv.-jeux-de-requêtes-sql.html#requête-4-liste-des-bureaux-de-vote" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle affiche tous les bureaux de vote existants.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="iv.-jeux-de-requêtes-sql.html#cb6-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb6-2"><a href="iv.-jeux-de-requêtes-sql.html#cb6-2" tabindex="-1"></a><span class="kw">FROM</span> bureau_vote;</span></code></pre></div>
+</div>
+<div id="requête-5-électeurs-dun-bureau-précis" class="section level3 unnumbered hasAnchor">
+<h3>1.5 Requête 5 – Électeurs d’un bureau précis<a href="iv.-jeux-de-requêtes-sql.html#requête-5-électeurs-dun-bureau-précis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête permet de consulter les électeurs affectés à un bureau de vote donné.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="iv.-jeux-de-requêtes-sql.html#cb7-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb7-2"><a href="iv.-jeux-de-requêtes-sql.html#cb7-2" tabindex="-1"></a><span class="kw">FROM</span> electeur</span>
+<span id="cb7-3"><a href="iv.-jeux-de-requêtes-sql.html#cb7-3" tabindex="-1"></a><span class="kw">WHERE</span> id_bureau <span class="op">=</span> <span class="dv">5</span>;</span></code></pre></div>
+</div>
+<div id="requête-6-liste-des-élections" class="section level3 unnumbered hasAnchor">
+<h3>1.6 Requête 6 – Liste des élections<a href="iv.-jeux-de-requêtes-sql.html#requête-6-liste-des-élections" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle affiche toutes les élections organisées ou programmées.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="iv.-jeux-de-requêtes-sql.html#cb8-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb8-2"><a href="iv.-jeux-de-requêtes-sql.html#cb8-2" tabindex="-1"></a><span class="kw">FROM</span> election;</span></code></pre></div>
+</div>
+<div id="requête-7-liste-des-candidats" class="section level3 unnumbered hasAnchor">
+<h3>1.7 Requête 7 – Liste des candidats<a href="iv.-jeux-de-requêtes-sql.html#requête-7-liste-des-candidats" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête affiche l’ensemble des candidats enregistrés.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="iv.-jeux-de-requêtes-sql.html#cb9-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb9-2"><a href="iv.-jeux-de-requêtes-sql.html#cb9-2" tabindex="-1"></a><span class="kw">FROM</span> candidat;</span></code></pre></div>
+</div>
+<div id="requête-8-liste-des-partis-politiques" class="section level3 unnumbered hasAnchor">
+<h3>1.8 Requête 8 – Liste des partis politiques<a href="iv.-jeux-de-requêtes-sql.html#requête-8-liste-des-partis-politiques" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet de consulter tous les partis politiques existants.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="iv.-jeux-de-requêtes-sql.html#cb10-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb10-2"><a href="iv.-jeux-de-requêtes-sql.html#cb10-2" tabindex="-1"></a><span class="kw">FROM</span> parti;</span></code></pre></div>
+</div>
+<div id="requête-9-liste-des-incidents" class="section level3 unnumbered hasAnchor">
+<h3>1.9 Requête 9 – Liste des incidents<a href="iv.-jeux-de-requêtes-sql.html#requête-9-liste-des-incidents" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête affiche tous les incidents déclarés lors du processus électoral.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="iv.-jeux-de-requêtes-sql.html#cb11-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb11-2"><a href="iv.-jeux-de-requêtes-sql.html#cb11-2" tabindex="-1"></a><span class="kw">FROM</span> incident;</span></code></pre></div>
+</div>
+<div id="requête-10-liste-des-documents" class="section level3 unnumbered hasAnchor">
+<h3>1.10 Requête 10 – Liste des documents<a href="iv.-jeux-de-requêtes-sql.html#requête-10-liste-des-documents" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet d’afficher tous les documents associés aux incidents.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="iv.-jeux-de-requêtes-sql.html#cb12-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb12-2"><a href="iv.-jeux-de-requêtes-sql.html#cb12-2" tabindex="-1"></a><span class="kw">FROM</span> document;</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="requêtes-intermédiaires" class="section level2 unnumbered hasAnchor">
+<h2>2. Requêtes intermédiaires<a href="iv.-jeux-de-requêtes-sql.html#requêtes-intermédiaires" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="requête-1-nombre-de-départements-par-région" class="section level3 unnumbered hasAnchor">
+<h3>2.1 Requête 1 – Nombre de départements par région<a href="iv.-jeux-de-requêtes-sql.html#requête-1-nombre-de-départements-par-région" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle calcule le nombre de départements dans chaque région.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="iv.-jeux-de-requêtes-sql.html#cb13-1" tabindex="-1"></a><span class="kw">SELECT</span> id_region, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> nb_departements</span>
+<span id="cb13-2"><a href="iv.-jeux-de-requêtes-sql.html#cb13-2" tabindex="-1"></a><span class="kw">FROM</span> departement</span>
+<span id="cb13-3"><a href="iv.-jeux-de-requêtes-sql.html#cb13-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_region;</span></code></pre></div>
+</div>
+<div id="requête-2-nombre-de-communes-par-département" class="section level3 unnumbered hasAnchor">
+<h3>2.2 Requête 2 – Nombre de communes par département<a href="iv.-jeux-de-requêtes-sql.html#requête-2-nombre-de-communes-par-département" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête compte les communes par département.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="iv.-jeux-de-requêtes-sql.html#cb14-1" tabindex="-1"></a><span class="kw">SELECT</span> id_departement, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> nb_communes</span>
+<span id="cb14-2"><a href="iv.-jeux-de-requêtes-sql.html#cb14-2" tabindex="-1"></a><span class="kw">FROM</span> commune</span>
+<span id="cb14-3"><a href="iv.-jeux-de-requêtes-sql.html#cb14-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_departement;</span></code></pre></div>
+</div>
+<div id="requête-3-nombre-délecteurs-par-bureau" class="section level3 unnumbered hasAnchor">
+<h3>2.3 Requête 3 – Nombre d’électeurs par bureau<a href="iv.-jeux-de-requêtes-sql.html#requête-3-nombre-délecteurs-par-bureau" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet d’obtenir le nombre d’électeurs affectés à chaque bureau de vote.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="iv.-jeux-de-requêtes-sql.html#cb15-1" tabindex="-1"></a><span class="kw">SELECT</span> id_bureau, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> nb_electeurs</span>
+<span id="cb15-2"><a href="iv.-jeux-de-requêtes-sql.html#cb15-2" tabindex="-1"></a><span class="kw">FROM</span> electeur</span>
+<span id="cb15-3"><a href="iv.-jeux-de-requêtes-sql.html#cb15-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_bureau;</span></code></pre></div>
+</div>
+<div id="requête-4-nombre-de-candidats-par-parti" class="section level3 unnumbered hasAnchor">
+<h3>2.4 Requête 4 – Nombre de candidats par parti<a href="iv.-jeux-de-requêtes-sql.html#requête-4-nombre-de-candidats-par-parti" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête calcule le nombre de candidats affiliés à chaque parti.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="iv.-jeux-de-requêtes-sql.html#cb16-1" tabindex="-1"></a><span class="kw">SELECT</span> id_parti, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> nb_candidats</span>
+<span id="cb16-2"><a href="iv.-jeux-de-requêtes-sql.html#cb16-2" tabindex="-1"></a><span class="kw">FROM</span> candidat</span>
+<span id="cb16-3"><a href="iv.-jeux-de-requêtes-sql.html#cb16-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_parti;</span></code></pre></div>
+</div>
+<div id="requête-5-nombre-de-candidatures-par-élection" class="section level3 unnumbered hasAnchor">
+<h3>2.5 Requête 5 – Nombre de candidatures par élection<a href="iv.-jeux-de-requêtes-sql.html#requête-5-nombre-de-candidatures-par-élection" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle mesure le nombre de candidatures déposées pour chaque élection.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="iv.-jeux-de-requêtes-sql.html#cb17-1" tabindex="-1"></a><span class="kw">SELECT</span> id_election, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> nb_candidatures</span>
+<span id="cb17-2"><a href="iv.-jeux-de-requêtes-sql.html#cb17-2" tabindex="-1"></a><span class="kw">FROM</span> candidature</span>
+<span id="cb17-3"><a href="iv.-jeux-de-requêtes-sql.html#cb17-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_election;</span></code></pre></div>
+</div>
+<div id="requête-6-nombre-dincidents-par-bureau" class="section level3 unnumbered hasAnchor">
+<h3>2.6 Requête 6 – Nombre d’incidents par bureau<a href="iv.-jeux-de-requêtes-sql.html#requête-6-nombre-dincidents-par-bureau" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête permet d’identifier les bureaux les plus incidentés.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="iv.-jeux-de-requêtes-sql.html#cb18-1" tabindex="-1"></a><span class="kw">SELECT</span> id_bureau, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> nb_incidents</span>
+<span id="cb18-2"><a href="iv.-jeux-de-requêtes-sql.html#cb18-2" tabindex="-1"></a><span class="kw">FROM</span> incident</span>
+<span id="cb18-3"><a href="iv.-jeux-de-requêtes-sql.html#cb18-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_bureau;</span></code></pre></div>
+</div>
+<div id="requête-7-total-des-voix-par-opération-de-vote" class="section level3 unnumbered hasAnchor">
+<h3>2.7 Requête 7 – Total des voix par opération de vote<a href="iv.-jeux-de-requêtes-sql.html#requête-7-total-des-voix-par-opération-de-vote" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle calcule le total des voix enregistrées dans chaque opération de vote.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="iv.-jeux-de-requêtes-sql.html#cb19-1" tabindex="-1"></a><span class="kw">SELECT</span> id_operation, <span class="fu">SUM</span>(nb_voix) <span class="kw">AS</span> total_voix</span>
+<span id="cb19-2"><a href="iv.-jeux-de-requêtes-sql.html#cb19-2" tabindex="-1"></a><span class="kw">FROM</span> resultat_bureau</span>
+<span id="cb19-3"><a href="iv.-jeux-de-requêtes-sql.html#cb19-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_operation;</span></code></pre></div>
+</div>
+<div id="requête-8-répartition-des-élections-par-statut" class="section level3 unnumbered hasAnchor">
+<h3>2.8 Requête 8 – Répartition des élections par statut<a href="iv.-jeux-de-requêtes-sql.html#requête-8-répartition-des-élections-par-statut" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête permet d’analyser la distribution des élections selon leur statut.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb20-1"><a href="iv.-jeux-de-requêtes-sql.html#cb20-1" tabindex="-1"></a><span class="kw">SELECT</span> statut, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb20-2"><a href="iv.-jeux-de-requêtes-sql.html#cb20-2" tabindex="-1"></a><span class="kw">FROM</span> election</span>
+<span id="cb20-3"><a href="iv.-jeux-de-requêtes-sql.html#cb20-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> statut;</span></code></pre></div>
+</div>
+<div id="requête-9-répartition-des-incidents-par-type" class="section level3 unnumbered hasAnchor">
+<h3>2.9 Requête 9 – Répartition des incidents par type<a href="iv.-jeux-de-requêtes-sql.html#requête-9-répartition-des-incidents-par-type" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet d’identifier les types d’incidents les plus fréquents.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="iv.-jeux-de-requêtes-sql.html#cb21-1" tabindex="-1"></a><span class="kw">SELECT</span> type_incident, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb21-2"><a href="iv.-jeux-de-requêtes-sql.html#cb21-2" tabindex="-1"></a><span class="kw">FROM</span> incident</span>
+<span id="cb21-3"><a href="iv.-jeux-de-requêtes-sql.html#cb21-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> type_incident;</span></code></pre></div>
+</div>
+<div id="requête-10-nombre-de-centres-par-commune" class="section level3 unnumbered hasAnchor">
+<h3>2.10 Requête 10 – Nombre de centres par commune<a href="iv.-jeux-de-requêtes-sql.html#requête-10-nombre-de-centres-par-commune" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête calcule le nombre de centres de vote par commune.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="iv.-jeux-de-requêtes-sql.html#cb22-1" tabindex="-1"></a><span class="kw">SELECT</span> id_commune, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb22-2"><a href="iv.-jeux-de-requêtes-sql.html#cb22-2" tabindex="-1"></a><span class="kw">FROM</span> centre</span>
+<span id="cb22-3"><a href="iv.-jeux-de-requêtes-sql.html#cb22-3" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_commune;</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="requêtes-avancées" class="section level2 unnumbered hasAnchor">
+<h2>3. Requêtes avancées<a href="iv.-jeux-de-requêtes-sql.html#requêtes-avancées" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Ces requêtes combinent plusieurs tables afin de produire des analyses transversales.</p>
+<div id="requête-1-total-des-voix-par-région" class="section level3 unnumbered hasAnchor">
+<h3>3.1 Requête 1 – Total des voix par région<a href="iv.-jeux-de-requêtes-sql.html#requête-1-total-des-voix-par-région" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle calcule le nombre total de voix obtenues dans chaque région.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="iv.-jeux-de-requêtes-sql.html#cb23-1" tabindex="-1"></a><span class="kw">SELECT</span> r.nom_region, <span class="fu">SUM</span>(rb.nb_voix) <span class="kw">AS</span> total_voix</span>
+<span id="cb23-2"><a href="iv.-jeux-de-requêtes-sql.html#cb23-2" tabindex="-1"></a><span class="kw">FROM</span> resultat_bureau rb</span>
+<span id="cb23-3"><a href="iv.-jeux-de-requêtes-sql.html#cb23-3" tabindex="-1"></a><span class="kw">JOIN</span> operation_vote ov <span class="kw">ON</span> rb.id_operation <span class="op">=</span> ov.id_operation</span>
+<span id="cb23-4"><a href="iv.-jeux-de-requêtes-sql.html#cb23-4" tabindex="-1"></a><span class="kw">JOIN</span> bureau_vote bv <span class="kw">ON</span> ov.id_bureau <span class="op">=</span> bv.id_bureau</span>
+<span id="cb23-5"><a href="iv.-jeux-de-requêtes-sql.html#cb23-5" tabindex="-1"></a><span class="kw">JOIN</span> centre c <span class="kw">ON</span> bv.id_centre <span class="op">=</span> c.id_centre</span>
+<span id="cb23-6"><a href="iv.-jeux-de-requêtes-sql.html#cb23-6" tabindex="-1"></a><span class="kw">JOIN</span> commune co <span class="kw">ON</span> c.id_commune <span class="op">=</span> co.id_commune</span>
+<span id="cb23-7"><a href="iv.-jeux-de-requêtes-sql.html#cb23-7" tabindex="-1"></a><span class="kw">JOIN</span> departement d <span class="kw">ON</span> co.id_departement <span class="op">=</span> d.id_departement</span>
+<span id="cb23-8"><a href="iv.-jeux-de-requêtes-sql.html#cb23-8" tabindex="-1"></a><span class="kw">JOIN</span> region r <span class="kw">ON</span> d.id_region <span class="op">=</span> r.id_region</span>
+<span id="cb23-9"><a href="iv.-jeux-de-requêtes-sql.html#cb23-9" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> r.nom_region;</span></code></pre></div>
+</div>
+<div id="requête-2-classement-des-candidats-par-nombre-de-voix" class="section level3 unnumbered hasAnchor">
+<h3>3.2 Requête 2 – Classement des candidats par nombre de voix<a href="iv.-jeux-de-requêtes-sql.html#requête-2-classement-des-candidats-par-nombre-de-voix" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle établit le classement des candidats selon le total des voix obtenues.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="iv.-jeux-de-requêtes-sql.html#cb24-1" tabindex="-1"></a><span class="kw">SELECT</span> c.nom, c.prenom, <span class="fu">SUM</span>(rc.total_voix) <span class="kw">AS</span> voix_totales</span>
+<span id="cb24-2"><a href="iv.-jeux-de-requêtes-sql.html#cb24-2" tabindex="-1"></a><span class="kw">FROM</span> resultat_consolide rc</span>
+<span id="cb24-3"><a href="iv.-jeux-de-requêtes-sql.html#cb24-3" tabindex="-1"></a><span class="kw">JOIN</span> candidature ca <span class="kw">ON</span> rc.id_candidature <span class="op">=</span> ca.id_candidature</span>
+<span id="cb24-4"><a href="iv.-jeux-de-requêtes-sql.html#cb24-4" tabindex="-1"></a><span class="kw">JOIN</span> candidat c <span class="kw">ON</span> ca.id_candidat <span class="op">=</span> c.id_candidat</span>
+<span id="cb24-5"><a href="iv.-jeux-de-requêtes-sql.html#cb24-5" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> c.nom, c.prenom</span>
+<span id="cb24-6"><a href="iv.-jeux-de-requêtes-sql.html#cb24-6" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> voix_totales <span class="kw">DESC</span>;</span></code></pre></div>
+</div>
+<div id="requête-3-nombre-délecteurs-par-bureau-1" class="section level3 unnumbered hasAnchor">
+<h3>3.3 Requête 3 – Nombre d’électeurs par bureau<a href="iv.-jeux-de-requêtes-sql.html#requête-3-nombre-délecteurs-par-bureau-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête permet d’identifier la charge électorale de chaque bureau.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="iv.-jeux-de-requêtes-sql.html#cb25-1" tabindex="-1"></a><span class="kw">SELECT</span> bv.code_bureau, <span class="fu">COUNT</span>(e.id_electeur) <span class="kw">AS</span> nb_electeurs</span>
+<span id="cb25-2"><a href="iv.-jeux-de-requêtes-sql.html#cb25-2" tabindex="-1"></a><span class="kw">FROM</span> bureau_vote bv</span>
+<span id="cb25-3"><a href="iv.-jeux-de-requêtes-sql.html#cb25-3" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> electeur e <span class="kw">ON</span> bv.id_bureau <span class="op">=</span> e.id_bureau</span>
+<span id="cb25-4"><a href="iv.-jeux-de-requêtes-sql.html#cb25-4" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> bv.code_bureau;</span></code></pre></div>
+</div>
+<div id="requête-4-total-des-voix-par-parti-politique" class="section level3 unnumbered hasAnchor">
+<h3>3.4 Requête 4 – Total des voix par parti politique<a href="iv.-jeux-de-requêtes-sql.html#requête-4-total-des-voix-par-parti-politique" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle calcule le nombre total de voix obtenues par chaque parti.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="iv.-jeux-de-requêtes-sql.html#cb26-1" tabindex="-1"></a><span class="kw">SELECT</span> p.nom_parti, <span class="fu">SUM</span>(rc.total_voix) <span class="kw">AS</span> voix</span>
+<span id="cb26-2"><a href="iv.-jeux-de-requêtes-sql.html#cb26-2" tabindex="-1"></a><span class="kw">FROM</span> resultat_consolide rc</span>
+<span id="cb26-3"><a href="iv.-jeux-de-requêtes-sql.html#cb26-3" tabindex="-1"></a><span class="kw">JOIN</span> candidature ca <span class="kw">ON</span> rc.id_candidature <span class="op">=</span> ca.id_candidature</span>
+<span id="cb26-4"><a href="iv.-jeux-de-requêtes-sql.html#cb26-4" tabindex="-1"></a><span class="kw">JOIN</span> candidat c <span class="kw">ON</span> ca.id_candidat <span class="op">=</span> c.id_candidat</span>
+<span id="cb26-5"><a href="iv.-jeux-de-requêtes-sql.html#cb26-5" tabindex="-1"></a><span class="kw">JOIN</span> parti p <span class="kw">ON</span> c.id_parti <span class="op">=</span> p.id_parti</span>
+<span id="cb26-6"><a href="iv.-jeux-de-requêtes-sql.html#cb26-6" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.nom_parti;</span></code></pre></div>
+</div>
+<div id="requête-5-nombre-dincidents-par-région" class="section level3 unnumbered hasAnchor">
+<h3>3.5 Requête 5 – Nombre d’incidents par région<a href="iv.-jeux-de-requêtes-sql.html#requête-5-nombre-dincidents-par-région" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête analyse la répartition géographique des incidents.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb27-1"><a href="iv.-jeux-de-requêtes-sql.html#cb27-1" tabindex="-1"></a><span class="kw">SELECT</span> r.nom_region, <span class="fu">COUNT</span>(i.id_incident) <span class="kw">AS</span> nb_incidents</span>
+<span id="cb27-2"><a href="iv.-jeux-de-requêtes-sql.html#cb27-2" tabindex="-1"></a><span class="kw">FROM</span> incident i</span>
+<span id="cb27-3"><a href="iv.-jeux-de-requêtes-sql.html#cb27-3" tabindex="-1"></a><span class="kw">JOIN</span> utilisateur u <span class="kw">ON</span> i.id_declarant <span class="op">=</span> u.id_utilisateur</span>
+<span id="cb27-4"><a href="iv.-jeux-de-requêtes-sql.html#cb27-4" tabindex="-1"></a><span class="kw">JOIN</span> region r <span class="kw">ON</span> u.id_region <span class="op">=</span> r.id_region</span>
+<span id="cb27-5"><a href="iv.-jeux-de-requêtes-sql.html#cb27-5" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> r.nom_region;</span></code></pre></div>
+</div>
+<div id="requête-6-nombre-de-bureaux-par-type-délection" class="section level3 unnumbered hasAnchor">
+<h3>3.6 Requête 6 – Nombre de bureaux par type d’élection<a href="iv.-jeux-de-requêtes-sql.html#requête-6-nombre-de-bureaux-par-type-délection" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet d’identifier l’ampleur logistique de chaque type d’élection.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="iv.-jeux-de-requêtes-sql.html#cb28-1" tabindex="-1"></a><span class="kw">SELECT</span> e.type_election, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> ov.id_bureau) <span class="kw">AS</span> nb_bureaux</span>
+<span id="cb28-2"><a href="iv.-jeux-de-requêtes-sql.html#cb28-2" tabindex="-1"></a><span class="kw">FROM</span> election e</span>
+<span id="cb28-3"><a href="iv.-jeux-de-requêtes-sql.html#cb28-3" tabindex="-1"></a><span class="kw">JOIN</span> operation_vote ov <span class="kw">ON</span> e.id_election <span class="op">=</span> ov.id_election</span>
+<span id="cb28-4"><a href="iv.-jeux-de-requêtes-sql.html#cb28-4" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> e.type_election;</span></code></pre></div>
+</div>
+<div id="requête-7-candidats-validés" class="section level3 unnumbered hasAnchor">
+<h3>3.7 Requête 7 – Candidats validés<a href="iv.-jeux-de-requêtes-sql.html#requête-7-candidats-validés" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête affiche les candidats dont la candidature a été validée.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb29-1"><a href="iv.-jeux-de-requêtes-sql.html#cb29-1" tabindex="-1"></a><span class="kw">SELECT</span> c.nom, c.prenom</span>
+<span id="cb29-2"><a href="iv.-jeux-de-requêtes-sql.html#cb29-2" tabindex="-1"></a><span class="kw">FROM</span> candidat c</span>
+<span id="cb29-3"><a href="iv.-jeux-de-requêtes-sql.html#cb29-3" tabindex="-1"></a><span class="kw">JOIN</span> candidature ca <span class="kw">ON</span> c.id_candidat <span class="op">=</span> ca.id_candidat</span>
+<span id="cb29-4"><a href="iv.-jeux-de-requêtes-sql.html#cb29-4" tabindex="-1"></a><span class="kw">WHERE</span> ca.statut <span class="op">=</span> <span class="st">&#39;Validée&#39;</span>;</span></code></pre></div>
+</div>
+<div id="requête-8-durée-des-opérations-de-vote-par-bureau" class="section level3 unnumbered hasAnchor">
+<h3>3.8 Requête 8 – Durée des opérations de vote par bureau<a href="iv.-jeux-de-requêtes-sql.html#requête-8-durée-des-opérations-de-vote-par-bureau" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle calcule la durée effective du vote pour chaque bureau.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="iv.-jeux-de-requêtes-sql.html#cb30-1" tabindex="-1"></a><span class="kw">SELECT</span> bv.code_bureau, ov.heure_fermeture <span class="op">-</span> ov.heure_ouverture <span class="kw">AS</span> duree_vote</span>
+<span id="cb30-2"><a href="iv.-jeux-de-requêtes-sql.html#cb30-2" tabindex="-1"></a><span class="kw">FROM</span> operation_vote ov</span>
+<span id="cb30-3"><a href="iv.-jeux-de-requêtes-sql.html#cb30-3" tabindex="-1"></a><span class="kw">JOIN</span> bureau_vote bv <span class="kw">ON</span> ov.id_bureau <span class="op">=</span> bv.id_bureau;</span></code></pre></div>
+</div>
+<div id="requête-9-régions-sans-département" class="section level3 unnumbered hasAnchor">
+<h3>3.9 Requête 9 – Régions sans département<a href="iv.-jeux-de-requêtes-sql.html#requête-9-régions-sans-département" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Cette requête identifie les régions ne contenant aucun département.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb31-1"><a href="iv.-jeux-de-requêtes-sql.html#cb31-1" tabindex="-1"></a><span class="kw">SELECT</span> nom_region</span>
+<span id="cb31-2"><a href="iv.-jeux-de-requêtes-sql.html#cb31-2" tabindex="-1"></a><span class="kw">FROM</span> region</span>
+<span id="cb31-3"><a href="iv.-jeux-de-requêtes-sql.html#cb31-3" tabindex="-1"></a><span class="kw">WHERE</span> id_region <span class="kw">NOT</span> <span class="kw">IN</span> (</span>
+<span id="cb31-4"><a href="iv.-jeux-de-requêtes-sql.html#cb31-4" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> d.id_region</span>
+<span id="cb31-5"><a href="iv.-jeux-de-requêtes-sql.html#cb31-5" tabindex="-1"></a><span class="kw">FROM</span> departement d</span>
+<span id="cb31-6"><a href="iv.-jeux-de-requêtes-sql.html#cb31-6" tabindex="-1"></a>);</span></code></pre></div>
+</div>
+<div id="requête-10-partis-sans-candidat" class="section level3 unnumbered hasAnchor">
+<h3>3.10 Requête 10 – Partis sans candidat<a href="iv.-jeux-de-requêtes-sql.html#requête-10-partis-sans-candidat" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Elle permet d’identifier les partis n’ayant présenté aucun candidat.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb32-1"><a href="iv.-jeux-de-requêtes-sql.html#cb32-1" tabindex="-1"></a><span class="kw">SELECT</span> p.nom_parti</span>
+<span id="cb32-2"><a href="iv.-jeux-de-requêtes-sql.html#cb32-2" tabindex="-1"></a><span class="kw">FROM</span> parti p</span>
+<span id="cb32-3"><a href="iv.-jeux-de-requêtes-sql.html#cb32-3" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> candidat c <span class="kw">ON</span> p.id_parti <span class="op">=</span> c.id_parti</span>
+<span id="cb32-4"><a href="iv.-jeux-de-requêtes-sql.html#cb32-4" tabindex="-1"></a><span class="kw">WHERE</span> c.id_candidat <span class="kw">IS</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<hr />
+<p>En supplément, à l’aide de Figma nous avons pu produire une interface graphique qui sera travaillée au fil du temps. Le lien vers cette dernière est le suivant :</p>
+<p><a href="https://reply-tux-99717261.figma.site/">Voir le prototype Figma</a></p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="iii.-dictionnaire-des-données.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="conclusion.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/USERNAME/REPO/edit/BRANCH/04-Jeux_de_requetes_sql.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["_main.pdf", "_main.epub"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

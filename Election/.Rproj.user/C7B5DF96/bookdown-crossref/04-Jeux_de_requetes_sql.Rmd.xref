@@ -1,0 +1,35 @@
+h1:iv.-jeux-de-requêtes-sql IV. Jeux de requêtes SQL
+h2:requêtes-simples 1. Requêtes simples
+h3:requête-1-liste-des-régions 1.1 Requête 1 – Liste des régions
+h3:requête-2-départements-dune-région-donnée 1.2 Requête 2 – Départements d’une région donnée
+h3:requête-3-communes-dun-département-donné 1.3 Requête 3 – Communes d’un département donné
+h3:requête-4-liste-des-bureaux-de-vote 1.4 Requête 4 – Liste des bureaux de vote
+h3:requête-5-électeurs-dun-bureau-précis 1.5 Requête 5 – Électeurs d’un bureau précis
+h3:requête-6-liste-des-élections 1.6 Requête 6 – Liste des élections
+h3:requête-7-liste-des-candidats 1.7 Requête 7 – Liste des candidats
+h3:requête-8-liste-des-partis-politiques 1.8 Requête 8 – Liste des partis politiques
+h3:requête-9-liste-des-incidents 1.9 Requête 9 – Liste des incidents
+h3:requête-10-liste-des-documents 1.10 Requête 10 – Liste des documents
+h2:requêtes-intermédiaires 2. Requêtes intermédiaires
+h3:requête-1-nombre-de-départements-par-région 2.1 Requête 1 – Nombre de départements par région
+h3:requête-2-nombre-de-communes-par-département 2.2 Requête 2 – Nombre de communes par département
+h3:requête-3-nombre-délecteurs-par-bureau 2.3 Requête 3 – Nombre d’électeurs par bureau
+h3:requête-4-nombre-de-candidats-par-parti 2.4 Requête 4 – Nombre de candidats par parti
+h3:requête-5-nombre-de-candidatures-par-élection 2.5 Requête 5 – Nombre de candidatures par élection
+h3:requête-6-nombre-dincidents-par-bureau 2.6 Requête 6 – Nombre d’incidents par bureau
+h3:requête-7-total-des-voix-par-opération-de-vote 2.7 Requête 7 – Total des voix par opération de vote
+h3:requête-8-répartition-des-élections-par-statut 2.8 Requête 8 – Répartition des élections par statut
+h3:requête-9-répartition-des-incidents-par-type 2.9 Requête 9 – Répartition des incidents par type
+h3:requête-10-nombre-de-centres-par-commune 2.10 Requête 10 – Nombre de centres par commune
+h2:requêtes-avancées 3. Requêtes avancées
+h3:requête-1-total-des-voix-par-région 3.1 Requête 1 – Total des voix par région
+h3:requête-2-classement-des-candidats-par-nombre-de-voix 3.2 Requête 2 – Classement des candidats par nombre de voix
+h3:requête-3-nombre-délecteurs-par-bureau-1 3.3 Requête 3 – Nombre d’électeurs par bureau
+h3:requête-4-total-des-voix-par-parti-politique 3.4 Requête 4 – Total des voix par parti politique
+h3:requête-5-nombre-dincidents-par-région 3.5 Requête 5 – Nombre d’incidents par région
+h3:requête-6-nombre-de-bureaux-par-type-délection 3.6 Requête 6 – Nombre de bureaux par type d’élection
+h3:requête-7-candidats-validés 3.7 Requête 7 – Candidats validés
+h3:requête-8-durée-des-opérations-de-vote-par-bureau 3.8 Requête 8 – Durée des opérations de vote par bureau
+h3:requête-9-régions-sans-département 3.9 Requête 9 – Régions sans département
+h3:requête-10-partis-sans-candidat 3.10 Requête 10 – Partis sans candidat
+

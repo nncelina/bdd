@@ -1,0 +1,345 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+# IV. Jeux de requêtes SQL{-}
+
+Le projet propose 30 requêtes SQL réparties en trois catégories :
+
+## 1. Requêtes simples{-}
+
+### 1.1 Requête 1 – Liste des régions{-}
+
+Cette requête affiche l’ensemble des régions enregistrées.
+
+```sql
+SELECT * FROM region;
+```
+
+
+### 1.2 Requête 2 – Départements d’une région donnée{-}
+
+Elle permet d’obtenir les départements appartenant à une région précise.
+
+```sql
+SELECT *
+FROM departement
+WHERE id_region = 1;
+```
+
+
+### 1.3 Requête 3 – Communes d’un département donné{-}
+
+Cette requête liste les communes rattachées à un département spécifique.
+
+```sql
+SELECT *
+FROM commune
+WHERE id_departement = 2;
+```
+
+### 1.4 Requête 4 – Liste des bureaux de vote{-}
+
+Elle affiche tous les bureaux de vote existants.
+
+```sql
+SELECT *
+FROM bureau_vote;
+```
+
+### 1.5 Requête 5 – Électeurs d’un bureau précis{-}
+
+Cette requête permet de consulter les électeurs affectés à un bureau de vote donné.
+
+```sql
+SELECT *
+FROM electeur
+WHERE id_bureau = 5;
+```
+
+### 1.6 Requête 6 – Liste des élections{-}
+
+Elle affiche toutes les élections organisées ou programmées.
+
+```sql
+SELECT *
+FROM election;
+```
+
+### 1.7 Requête 7 – Liste des candidats{-}
+
+Cette requête affiche l’ensemble des candidats enregistrés.
+
+```sql
+SELECT *
+FROM candidat;
+```
+
+### 1.8 Requête 8 – Liste des partis politiques{-}
+
+Elle permet de consulter tous les partis politiques existants.
+
+```sql
+SELECT *
+FROM parti;
+```
+
+### 1.9 Requête 9 – Liste des incidents{-}
+
+Cette requête affiche tous les incidents déclarés lors du processus électoral.
+
+```sql
+SELECT *
+FROM incident;
+```
+
+### 1.10 Requête 10 – Liste des documents{-}
+
+Elle permet d’afficher tous les documents associés aux incidents.
+
+```sql
+SELECT *
+FROM document;
+```
+
+---
+
+## 2. Requêtes intermédiaires{-}
+
+### 2.1 Requête 1 – Nombre de départements par région{-}
+
+Elle calcule le nombre de départements dans chaque région.
+
+```sql
+SELECT id_region, COUNT(*) AS nb_departements
+FROM departement
+GROUP BY id_region;
+```
+
+
+### 2.2 Requête 2 – Nombre de communes par département{-}
+
+Cette requête compte les communes par département.
+
+```sql
+SELECT id_departement, COUNT(*) AS nb_communes
+FROM commune
+GROUP BY id_departement;
+```
+
+
+### 2.3 Requête 3 – Nombre d’électeurs par bureau{-}
+
+Elle permet d’obtenir le nombre d’électeurs affectés à chaque bureau de vote.
+
+```sql
+SELECT id_bureau, COUNT(*) AS nb_electeurs
+FROM electeur
+GROUP BY id_bureau;
+```
+
+### 2.4 Requête 4 – Nombre de candidats par parti{-}
+
+Cette requête calcule le nombre de candidats affiliés à chaque parti.
+
+```sql
+SELECT id_parti, COUNT(*) AS nb_candidats
+FROM candidat
+GROUP BY id_parti;
+```
+
+### 2.5 Requête 5 – Nombre de candidatures par élection{-}
+
+Elle mesure le nombre de candidatures déposées pour chaque élection.
+
+```sql
+SELECT id_election, COUNT(*) AS nb_candidatures
+FROM candidature
+GROUP BY id_election;
+```
+
+### 2.6 Requête 6 – Nombre d’incidents par bureau{-}
+
+Cette requête permet d’identifier les bureaux les plus incidentés.
+
+```sql
+SELECT id_bureau, COUNT(*) AS nb_incidents
+FROM incident
+GROUP BY id_bureau;
+```
+
+### 2.7 Requête 7 – Total des voix par opération de vote{-}
+
+Elle calcule le total des voix enregistrées dans chaque opération de vote.
+
+```sql
+SELECT id_operation, SUM(nb_voix) AS total_voix
+FROM resultat_bureau
+GROUP BY id_operation;
+```
+
+### 2.8 Requête 8 – Répartition des élections par statut{-}
+
+Cette requête permet d’analyser la distribution des élections selon leur statut.
+
+```sql
+SELECT statut, COUNT(*)
+FROM election
+GROUP BY statut;
+```
+
+### 2.9 Requête 9 – Répartition des incidents par type{-}
+
+Elle permet d’identifier les types d’incidents les plus fréquents.
+
+```sql
+SELECT type_incident, COUNT(*)
+FROM incident
+GROUP BY type_incident;
+```
+
+### 2.10 Requête 10 – Nombre de centres par commune{-}
+
+Cette requête calcule le nombre de centres de vote par commune.
+
+```sql
+SELECT id_commune, COUNT(*)
+FROM centre
+GROUP BY id_commune;
+```
+---
+
+## 3. Requêtes avancées{-}
+
+Ces requêtes combinent plusieurs tables afin de produire des analyses transversales.
+
+### 3.1 Requête 1 – Total des voix par région{-}
+
+Elle calcule le nombre total de voix obtenues dans chaque région.
+
+```sql
+SELECT r.nom_region, SUM(rb.nb_voix) AS total_voix
+FROM resultat_bureau rb
+JOIN operation_vote ov ON rb.id_operation = ov.id_operation
+JOIN bureau_vote bv ON ov.id_bureau = bv.id_bureau
+JOIN centre c ON bv.id_centre = c.id_centre
+JOIN commune co ON c.id_commune = co.id_commune
+JOIN departement d ON co.id_departement = d.id_departement
+JOIN region r ON d.id_region = r.id_region
+GROUP BY r.nom_region;
+```
+
+
+### 3.2 Requête 2 – Classement des candidats par nombre de voix{-}
+
+Elle établit le classement des candidats selon le total des voix obtenues.
+
+```sql
+SELECT c.nom, c.prenom, SUM(rc.total_voix) AS voix_totales
+FROM resultat_consolide rc
+JOIN candidature ca ON rc.id_candidature = ca.id_candidature
+JOIN candidat c ON ca.id_candidat = c.id_candidat
+GROUP BY c.nom, c.prenom
+ORDER BY voix_totales DESC;
+```
+
+
+### 3.3 Requête 3 – Nombre d’électeurs par bureau{-}
+
+Cette requête permet d’identifier la charge électorale de chaque bureau.
+
+```sql
+SELECT bv.code_bureau, COUNT(e.id_electeur) AS nb_electeurs
+FROM bureau_vote bv
+LEFT JOIN electeur e ON bv.id_bureau = e.id_bureau
+GROUP BY bv.code_bureau;
+```
+
+### 3.4 Requête 4 – Total des voix par parti politique{-}
+
+Elle calcule le nombre total de voix obtenues par chaque parti.
+
+```sql
+SELECT p.nom_parti, SUM(rc.total_voix) AS voix
+FROM resultat_consolide rc
+JOIN candidature ca ON rc.id_candidature = ca.id_candidature
+JOIN candidat c ON ca.id_candidat = c.id_candidat
+JOIN parti p ON c.id_parti = p.id_parti
+GROUP BY p.nom_parti;
+```
+
+### 3.5 Requête 5 – Nombre d’incidents par région{-}
+
+Cette requête analyse la répartition géographique des incidents.
+
+```sql
+SELECT r.nom_region, COUNT(i.id_incident) AS nb_incidents
+FROM incident i
+JOIN utilisateur u ON i.id_declarant = u.id_utilisateur
+JOIN region r ON u.id_region = r.id_region
+GROUP BY r.nom_region;
+```
+
+### 3.6 Requête 6 – Nombre de bureaux par type d’élection{-}
+
+Elle permet d’identifier l’ampleur logistique de chaque type d’élection.
+
+```sql
+SELECT e.type_election, COUNT(DISTINCT ov.id_bureau) AS nb_bureaux
+FROM election e
+JOIN operation_vote ov ON e.id_election = ov.id_election
+GROUP BY e.type_election;
+```
+
+### 3.7 Requête 7 – Candidats validés{-}
+
+Cette requête affiche les candidats dont la candidature a été validée.
+
+```sql
+SELECT c.nom, c.prenom
+FROM candidat c
+JOIN candidature ca ON c.id_candidat = ca.id_candidat
+WHERE ca.statut = 'Validée';
+```
+
+### 3.8 Requête 8 – Durée des opérations de vote par bureau{-}
+
+Elle calcule la durée effective du vote pour chaque bureau.
+
+```sql
+SELECT bv.code_bureau, ov.heure_fermeture - ov.heure_ouverture AS duree_vote
+FROM operation_vote ov
+JOIN bureau_vote bv ON ov.id_bureau = bv.id_bureau;
+```
+
+### 3.9 Requête 9 – Régions sans département{-}
+
+Cette requête identifie les régions ne contenant aucun département.
+
+```sql
+SELECT nom_region
+FROM region
+WHERE id_region NOT IN (
+SELECT DISTINCT d.id_region
+FROM departement d
+);
+```
+
+### 3.10 Requête 10 – Partis sans candidat{-}
+
+Elle permet d’identifier les partis n’ayant présenté aucun candidat.
+
+```sql
+SELECT p.nom_parti
+FROM parti p
+LEFT JOIN candidat c ON p.id_parti = c.id_parti
+WHERE c.id_candidat IS NULL;
+```
+---
+
+
+En supplément, à l’aide de Figma nous avons pu produire une interface graphique qui sera travaillée au fil du temps. Le lien vers cette dernière est le suivant :
+
+[Voir le prototype Figma](https://reply-tux-99717261.figma.site/)
+

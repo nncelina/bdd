@@ -1,0 +1,1073 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{book}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{booktabs}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage[]{natbib}
+\bibliographystyle{plainnat}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A Minimal Book Example},
+  pdfauthor={John Doe},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A Minimal Book Example}
+\author{John Doe}
+\date{2026-01-17}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\chapter{About}\label{about}
+
+This is a \emph{sample} book written in \textbf{Markdown}. You can use anything that Pandoc's Markdown supports; for example, a math equation \(a^2 + b^2 = c^2\).
+
+\section{Usage}\label{usage}
+
+Each \textbf{bookdown} chapter is an .Rmd file, and each .Rmd file can contain one (and only one) chapter. A chapter \emph{must} start with a first-level heading: \texttt{\#\ A\ good\ chapter}, and can contain one (and only one) first-level heading.
+
+Use second-level and higher headings within chapters like: \texttt{\#\#\ A\ short\ section} or \texttt{\#\#\#\ An\ even\ shorter\ section}.
+
+The \texttt{index.Rmd} file is required, and is also your first book chapter. It will be the homepage when you render the book.
+
+\section{Render book}\label{render-book}
+
+You can render the HTML version of this example book without changing anything:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Find the \textbf{Build} pane in the RStudio IDE, and
+\item
+  Click on \textbf{Build Book}, then select your output format, or select ``All formats'' if you'd like to use multiple formats from the same book source files.
+\end{enumerate}
+
+Or build the book from the R console:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bookdown}\SpecialCharTok{::}\FunctionTok{render\_book}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+To render this example to PDF as a \texttt{bookdown::pdf\_book}, you'll need to install XeLaTeX. You are recommended to install TinyTeX (which includes XeLaTeX): \url{https://yihui.org/tinytex/}.
+
+\section{Preview book}\label{preview-book}
+
+As you work, you may start a local server to live preview this HTML book. This preview will update as you edit the book when you save individual .Rmd files. You can start the server in a work session by using the RStudio add-in ``Preview book'', or from the R console:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bookdown}\SpecialCharTok{::}\FunctionTok{serve\_book}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\chapter*{I. Analyse fonctionnelle}\label{i.-analyse-fonctionnelle}
+\addcontentsline{toc}{chapter}{I. Analyse fonctionnelle}
+
+\section*{1. Contexte}\label{contexte}
+\addcontentsline{toc}{section}{1. Contexte}
+
+La gestion des élections constitue un enjeu majeur pour la stabilité démocratique et institutionnelle d'un État. Face à l'augmentation de la population électorale, à la complexité croissante du découpage administratif et aux exigences accrues de transparence, les méthodes traditionnelles de gestion électorale montrent aujourd'hui leurs limites. Les processus manuels sont souvent sources d'erreurs, de lenteurs et de contestations, ce qui peut fragiliser la crédibilité des résultats électoraux.
+
+Dans ce contexte, la Commission Électorale Nationale souhaite se doter d'une plateforme informatique moderne, centralisée et sécurisée, capable de gérer l'ensemble du processus électoral. Cette plateforme vise à couvrir toutes les étapes d'une élection, depuis la phase de préparation et de planification jusqu'à la publication des résultats et leur archivage. Elle doit permettre une meilleure coordination entre les différents acteurs électoraux et une circulation fluide et fiable de l'information.
+
+La mise en place d'un tel système répond également à une volonté de modernisation de l'administration publique, en s'appuyant sur les technologies de l'information pour améliorer la gouvernance électorale. La base de données constitue le socle fondamental de cette plateforme, car elle garantit la structuration, la cohérence et la pérennité des données électorales.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{2. Besoins}\label{besoins}
+\addcontentsline{toc}{section}{2. Besoins}
+
+Les besoins fonctionnels identifiés traduisent les attentes opérationnelles de la Commission Électorale Nationale. Le système doit avant tout permettre \textbf{la configuration de différents types d'élections, notamment les élections présidentielles, législatives, locales et référendaires}. Chaque type d'élection présente des spécificités propres, telles que le nombre de sièges à pourvoir ou les règles particulières de candidature, que la plateforme doit être capable de prendre en compte.
+
+Un autre besoin fondamental concerne \textbf{la gestion du découpage administratif}. La plateforme doit modéliser fidèlement l'organisation territoriale du pays, en respectant la hiérarchie entre régions, départements, communes, centres et bureaux de vote. Cette structuration est essentielle pour assurer une bonne répartition des électeurs, une organisation efficace du scrutin et une consolidation fiable des résultats à chaque niveau administratif.
+
+\textbf{La gestion des acteurs électoraux et des électeurs} constitue également un besoin central. Le système doit permettre d'inscrire les électeurs, de les rattacher à un bureau de vote précis et de suivre leur participation le jour du scrutin. Parallèlement, il doit gérer les utilisateurs du système, en tenant compte de leurs rôles, responsabilités et zones d'affectation.
+
+Enfin, la plateforme doit assurer \textbf{le suivi des opérations de vote, l'enregistrement des résultats, la gestion des incidents électoraux et l'archivage des documents officiels}. Elle doit également offrir des \textbf{capacités d'analyse et de production de statistiques électorales fiables}, afin d'appuyer la prise de décision et la communication institutionnelle.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{3. Acteurs}\label{acteurs}
+\addcontentsline{toc}{section}{3. Acteurs}
+
+Le système de gestion des élections repose sur l'intervention de plusieurs catégories d'acteurs, dont les rôles et responsabilités diffèrent selon leur position dans l'organisation électorale.
+
+\begin{itemize}
+\item
+  \textbf{L'administrateur électoral} occupe une place centrale, car il est chargé de la configuration globale du système. Il crée les élections, paramètre les règles, gère les utilisateurs et veille au bon fonctionnement général de la plateforme.
+\item
+  \textbf{Les superviseurs régionaux} jouent un rôle de coordination et de contrôle au niveau territorial. Ils assurent le suivi des opérations électorales dans leur zone de compétence et peuvent consulter les données relatives aux bureaux de vote, aux incidents et aux résultats intermédiaires. Leur rôle est essentiel pour garantir la cohérence et la remontée d'informations fiables vers le niveau national.
+\item
+  \textbf{Les présidents de bureau de vote et les assesseurs} interviennent directement sur le terrain. Ils sont responsables de l'ouverture et de la fermeture des bureaux, de la supervision du vote, de la saisie des informations relatives aux opérations électorales et de la transmission des résultats. Les observateurs électoraux, quant à eux, disposent d'un accès en consultation afin de suivre le déroulement du scrutin et de renforcer la transparence du processus électoral.
+\item
+  \textbf{Les observateurs} examinent les informations disponibles pour garantir la transparence et la crédibilité du processus électoral.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{4. Fonctionnalités principales}\label{fonctionnalituxe9s-principales}
+\addcontentsline{toc}{section}{4. Fonctionnalités principales}
+
+La plateforme de gestion des élections offre un ensemble de fonctionnalités couvrant l'ensemble du cycle électoral :
+
+\begin{itemize}
+\item
+  \textbf{La gestion des utilisateurs} : permet de créer des comptes, d'attribuer des rôles spécifiques et de contrôler les droits d'accès aux différentes fonctionnalités du système. Cette gestion fine des rôles contribue à la sécurité et à la traçabilité des actions réalisées sur la plateforme.
+\item
+  \textbf{La gestion des élections} : constitue une fonctionnalité centrale. Elle permet de définir les caractéristiques de chaque élection, telles que le type, la date, le statut et les règles spécifiques. Cette fonctionnalité assure une organisation structurée et cohérente des différents scrutins pouvant être organisés simultanément ou successivement.
+\item
+  \textbf{La gestion du découpage administratif} : fonction garantissant le respect des relations hiérarchiques entre les différentes entités territoriales. Cette structuration facilite l'affectation des électeurs, l'organisation des bureaux de vote et la consolidation progressive des résultats.
+\item
+  \textbf{Le suivi des opérations de vote, l'enregistrement des résultats, la gestion des incidents électoraux et l'archivage des documents} : ces fonctionnalités contribuent à renforcer la transparence du processus électoral et à assurer la conservation des preuves et des données historiques.
+\end{itemize}
+
+\chapter*{II. Modélisation complète}\label{ii.-moduxe9lisation-compluxe8te}
+\addcontentsline{toc}{chapter}{II. Modélisation complète}
+
+\section*{1. Diagramme de contexte}\label{diagramme-de-contexte}
+\addcontentsline{toc}{section}{1. Diagramme de contexte}
+
+Le diagramme de contexte permet de représenter le système de gestion des élections comme une entité unique en interaction avec son environnement. Il met en évidence les échanges d'informations entre la plateforme et les différents acteurs externes, notamment les administrateurs électoraux, les agents de terrain et les observateurs.
+
+Les administrateurs interagissent avec le système pour configurer les élections, gérer les utilisateurs et superviser l'ensemble du processus. Les agents électoraux saisissent les données relatives aux électeurs, aux opérations de vote, aux incidents et aux résultats. Les observateurs, quant à eux, consultent les informations disponibles afin d'assurer la transparence et la crédibilité du scrutin.
+
+Ce diagramme permet de mieux comprendre les flux d'informations et les responsabilités de chaque acteur, tout en délimitant clairement le périmètre fonctionnel du système. Il est donné ci-dessous :
+
+\begin{center}\includegraphics[width=0.5\linewidth]{images/diagramme_contexte} \end{center}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{2. Modèle conceptuel de données (MCD)}\label{moduxe8le-conceptuel-de-donnuxe9es-mcd}
+\addcontentsline{toc}{section}{2. Modèle conceptuel de données (MCD)}
+
+Le Modèle Conceptuel de Données est élaboré selon la \textbf{méthode MERISE}, qui permet de représenter de manière abstraite et indépendante du système de gestion de base de données l'ensemble des données manipulées par la plateforme. Le MCD met en évidence les entités principales du système, leurs attributs ainsi que les relations qui les lient.
+
+Les entités modélisées couvrent les dimensions organisationnelles, territoriales et opérationnelles du processus électoral. Elles incluent notamment les utilisateurs, les élections, les électeurs, les bureaux de vote, les candidats, les partis politiques, les opérations de vote, les résultats, les incidents et les documents. Les associations traduisent les liens logiques entre ces entités, tels que l'affectation des électeurs à un bureau de vote ou la participation des agents aux opérations électorales.
+
+Le MCD constitue une étape essentielle, car il garantit une compréhension commune du système et sert de base à la construction des modèles logique et physique de données.
+
+\section{\texorpdfstring{Le MCD a été obtenu grâce à l'application \textbf{Looping}. Il est joint au mail.}{Le MCD a été obtenu grâce à l'application Looping. Il est joint au mail.}}\label{le-mcd-a-uxe9tuxe9-obtenu-gruxe2ce-uxe0-lapplication-looping.-il-est-joint-au-mail.}
+
+\section*{3. Modèle logique de données (MLD)}\label{moduxe8le-logique-de-donnuxe9es-mld}
+\addcontentsline{toc}{section}{3. Modèle logique de données (MLD)}
+
+\begin{itemize}
+\item
+  \textbf{election} = (id\_election INT AUTO\_INCREMENT, type\_election enum\_type\_election, date\_election DATE, statut enum\_statut\_election DEFAULT `PROGRAMMEE');
+\item
+  \textbf{utilisateur} = (id\_utilisateur INT AUTO\_INCREMENT, nom VARCHAR(100) , prenom VARCHAR(100) , email VARCHAR(150) , role enum\_role\_utilisateur);
+\item
+  \textbf{incident} = (id\_incident INT AUTO\_INCREMENT, id\_declarant INT AUTO\_INCREMENT, type\_incident enum\_type\_incident, gravite enum\_gravite\_incident, date\_heure DATETIME, \#id\_declarant\_1);
+\item
+  \textbf{document} = (id\_document INT AUTO\_INCREMENT, id\_incident INT AUTO\_INCREMENT, type\_document enum\_type\_document, nom\_fichier VARCHAR(255) , \#id\_incident\_1);
+\item
+  \textbf{region} = (id\_region INT AUTO\_INCREMENT, nom\_region VARCHAR(100) );
+\item
+  \textbf{departement} = (id\_departement INT AUTO\_INCREMENT, id\_region INT AUTO\_INCREMENT, nom\_departement VARCHAR(100) , \#id\_region\_1);
+\item
+  \textbf{commune} = (id\_commune INT AUTO\_INCREMENT, id\_departement INT AUTO\_INCREMENT, nom\_commune VARCHAR(100) , \#id\_departement\_1);
+\item
+  \textbf{centre} = (id\_centre INT AUTO\_INCREMENT, id\_commune INT AUTO\_INCREMENT, nom\_centre VARCHAR(150) , \#id\_commune\_1);
+\item
+  \textbf{bureau\_vote} = (id\_bureau INT AUTO\_INCREMENT, id\_centre INT AUTO\_INCREMENT, code\_bureau VARCHAR(20) , etat enum\_etat\_bureau DEFAULT `FERME', \#id\_centre\_1);
+\item
+  \textbf{electeur} = (id\_electeur INT AUTO\_INCREMENT, numero\_electeur VARCHAR(30) , nom VARCHAR(100) , prenom VARCHAR(100) , date\_naissance DATE, id\_bureau INT AUTO\_INCREMENT, statut enum\_statut\_electeur DEFAULT `ACTIF', \#id\_bureau\_1);
+\item
+  \textbf{participation} = (id\_participation INT AUTO\_INCREMENT, id\_electeur INT AUTO\_INCREMENT, a\_vote BOOLEAN, \#id\_electeur\_1);
+\item
+  \textbf{parti} = (id\_parti INT AUTO\_INCREMENT, nom\_parti VARCHAR(150) );
+\item
+  \textbf{candidat} = (id\_candidat INT AUTO\_INCREMENT, id\_parti INT AUTO\_INCREMENT, nom VARCHAR(100) , prenom VARCHAR(100) , \#id\_parti\_1*);
+\item
+  \textbf{candidature} = (id\_candidature INT AUTO\_INCREMENT, id\_election INT AUTO\_INCREMENT, id\_candidat INT AUTO\_INCREMENT, numero\_bulletin INT, statut enum\_statut\_candidature DEFAULT `DEPOSEE', \#id\_candidat\_1, \#id\_election\_1);
+\item
+  \textbf{operation\_vote} = (id\_operation INT AUTO\_INCREMENT, id\_bureau INT AUTO\_INCREMENT, id\_election INT AUTO\_INCREMENT, heure\_ouverture DATETIME, heure\_fermeture DATETIME, statut enum\_statut\_operation DEFAULT `PROGRAMMEE', \#id\_election\_1, \#id\_bureau\_1);
+\item
+  \textbf{agent\_operation} = (id\_agent INT AUTO\_INCREMENT, id\_operation INT AUTO\_INCREMENT, id\_utilisateur INT AUTO\_INCREMENT, fonction enum\_fonction\_agent, \#id\_utilisateur\_1, \#id\_operation\_1);
+\item
+  \textbf{resultat\_consolide} = (id\_consolide INT AUTO\_INCREMENT, id\_candidature INT AUTO\_INCREMENT, niveau enum\_niveau\_consolidation, total\_voix INT, \#id\_candidature\_1);
+\item
+  \textbf{resultat\_bureau} = (id\_resultat INT AUTO\_INCREMENT, id\_operation INT AUTO\_INCREMENT, nb\_voix INT, \#id\_operation\_1);
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{4. Modèle physique de données (MPD)}\label{moduxe8le-physique-de-donnuxe9es-mpd}
+\addcontentsline{toc}{section}{4. Modèle physique de données (MPD)}
+
+Le \textbf{Modèle Physique de Données (MPD)} correspond à la traduction concrète du modèle logique dans un système de gestion de base de données relationnel, en l'occurrence \textbf{MySQL}. Il définit de manière précise la structure de la base de données à travers la création des tables, la spécification des colonnes, le choix des types de données ainsi que la mise en place des clés primaires et des clés étrangères. Ces éléments sont implémentés directement au niveau du schéma de la base de données, lors de la création des tables, afin d'assurer une organisation cohérente et normalisée des informations électorales.
+
+Le MPD a été conçu de façon à garantir la cohérence et la fiabilité des données stockées. Cette cohérence est assurée par des \textbf{contraintes d'intégrité référentielle}, implémentées au niveau des \textbf{clés étrangères} reliant les tables entre elles, notamment entre les électeurs et les bureaux de vote, entre les candidatures et les élections, ou encore entre les incidents et les utilisateurs déclarants. Ces contraintes sont définies directement dans les instructions de création des tables et empêchent toute insertion de données incohérentes, comme l'affectation d'un électeur à un bureau inexistant.
+
+Par ailleurs, des \textbf{contraintes de validité} sont intégrées au niveau des colonnes sensibles, notamment à travers l'utilisation de types énumérés (ENUM) et de contraintes de contrôle, afin de restreindre les valeurs possibles à des domaines autorisés. Ces mécanismes empêchent, par exemple, l'enregistrement de résultats négatifs ou de statuts non valides. L'ensemble de ces règles est appliqué directement au niveau de la base de données MySQL, ce qui permet de sécuriser les données indépendamment des applications qui exploitent le système et de renforcer durablement la robustesse de la plateforme électorale.
+
+18 tables ont été crées sur SQL lite et l'image suivante le matérialise :
+
+\begin{center}\includegraphics[width=0.5\linewidth]{Images/MPD} \end{center}
+
+\chapter*{III. Dictionnaire des données}\label{iii.-dictionnaire-des-donnuxe9es}
+\addcontentsline{toc}{chapter}{III. Dictionnaire des données}
+
+\section*{1. Découpage géographique}\label{duxe9coupage-guxe9ographique}
+\addcontentsline{toc}{section}{1. Découpage géographique}
+
+\subsection*{\texorpdfstring{a. Entité \textbf{region}}{a. Entité region}}\label{a.-entituxe9-region}
+\addcontentsline{toc}{subsection}{a. Entité \textbf{region}}
+
+L'entité \textbf{region} représente le niveau administratif le plus élevé du découpage territorial.
+
+\begin{itemize}
+\item
+  \textbf{id\_region} : identifiant unique de la région.
+\item
+  \textbf{nom\_region} : nom officiel de la région.
+\end{itemize}
+
+\subsection*{\texorpdfstring{b. Entité \textbf{departement}}{b. Entité departement}}\label{b.-entituxe9-departement}
+\addcontentsline{toc}{subsection}{b. Entité \textbf{departement}}
+
+L'entité \textbf{departement} correspond à une subdivision administrative d'une région.
+
+\begin{itemize}
+\item
+  \textbf{id\_departement} : identifiant unique du département.
+\item
+  \textbf{id\_region} : identifiant de la région de rattachement.
+\item
+  \textbf{nom\_departement} : nom officiel du département.
+\end{itemize}
+
+\subsection*{\texorpdfstring{c.~Entité \textbf{commune}}{c.~Entité commune}}\label{c.-entituxe9-commune}
+\addcontentsline{toc}{subsection}{c.~Entité \textbf{commune}}
+
+L'entité \textbf{commune} représente une unité administrative locale.
+
+\begin{itemize}
+\item
+  \textbf{id\_commune} : identifiant unique de la commune.
+\item
+  \textbf{id\_departement} : identifiant du département de rattachement.
+\item
+  \textbf{nom\_commune} : nom officiel de la commune.
+\end{itemize}
+
+\subsection*{\texorpdfstring{d.~Entité \textbf{centre}}{d.~Entité centre}}\label{d.-entituxe9-centre}
+\addcontentsline{toc}{subsection}{d.~Entité \textbf{centre}}
+
+L'entité \textbf{centre} correspond à un centre de vote regroupant plusieurs bureaux.
+
+\begin{itemize}
+\item
+  \textbf{id\_centre} : identifiant unique du centre de vote.
+\item
+  \textbf{id\_commune} : identifiant de la commune de rattachement.
+\item
+  \textbf{nom\_centre} : nom du centre de vote.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{2. Election et organisation du vote}\label{election-et-organisation-du-vote}
+\addcontentsline{toc}{section}{2. Election et organisation du vote}
+
+\subsection*{\texorpdfstring{a. Entité \textbf{candidature}}{a. Entité candidature}}\label{a.-entituxe9-candidature}
+\addcontentsline{toc}{subsection}{a. Entité \textbf{candidature}}
+
+L'entité \textbf{candidature} matérialise l'inscription d'un candidat à une élection donnée.
+
+\begin{itemize}
+\item
+  \textbf{id\_candidature} : identifiant unique de la candidature.
+\item
+  \textbf{id\_election} : identifiant de l'élection concernée.
+\item
+  \textbf{id\_candidat} : identifiant du candidat.
+\item
+  \textbf{numero\_bulletin} : numéro attribué au candidat sur le bulletin de vote.
+\item
+  \textbf{statut} : état de la candidature (déposée, validée, rejetée, retirée).
+\end{itemize}
+
+\subsection*{\texorpdfstring{b. Entité \textbf{candidat}}{b. Entité candidat}}\label{b.-entituxe9-candidat}
+\addcontentsline{toc}{subsection}{b. Entité \textbf{candidat}}
+
+L'entité \textbf{candidat} représente une personne candidate à une élection.
+
+\begin{itemize}
+\item
+  \textbf{id\_candidat} : identifiant unique du candidat.
+\item
+  \textbf{id\_parti} : identifiant du parti politique d'appartenance.
+\item
+  \textbf{nom} : nom du candidat.
+\item
+  \textbf{prenom} : prénom du candidat.
+\end{itemize}
+
+\subsection*{\texorpdfstring{c.~Entité \textbf{parti}}{c.~Entité parti}}\label{c.-entituxe9-parti}
+\addcontentsline{toc}{subsection}{c.~Entité \textbf{parti}}
+
+L'entité \textbf{parti} représente les formations politiques participantes.
+
+\begin{itemize}
+\item
+  \textbf{id\_parti} : identifiant unique du parti politique.
+\item
+  \textbf{nom\_parti} : nom officiel du parti.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{3. Acteurs humains}\label{acteurs-humains}
+\addcontentsline{toc}{section}{3. Acteurs humains}
+
+\subsection*{\texorpdfstring{a. Entité \textbf{electeur}}{a. Entité electeur}}\label{a.-entituxe9-electeur}
+\addcontentsline{toc}{subsection}{a. Entité \textbf{electeur}}
+
+L'entité \textbf{electeur} permet d'enregistrer les citoyens inscrits sur les listes électorales.
+
+\begin{itemize}
+\item
+  \textbf{id\_electeur} : identifiant unique de l'électeur.
+\item
+  \textbf{numero\_electeur} : numéro d'inscription électorale unique.
+\item
+  \textbf{nom} : nom de l'électeur.
+\item
+  \textbf{prenom} : prénom de l'électeur.
+\item
+  \textbf{date\_naissance} : date de naissance de l'électeur.
+\item
+  \textbf{id\_bureau} : bureau de vote auquel l'électeur est rattaché.
+\item
+  \textbf{statut} : statut administratif de l'électeur (actif, suspendu, radié).
+\end{itemize}
+
+\subsection*{\texorpdfstring{b. Entité \textbf{utilisateur}}{b. Entité utilisateur}}\label{b.-entituxe9-utilisateur}
+\addcontentsline{toc}{subsection}{b. Entité \textbf{utilisateur}}
+
+L'entité \textbf{utilisateur} regroupe les agents électoraux et les acteurs intervenant dans le système.
+
+\begin{itemize}
+\item
+  \textbf{id\_utilisateur} : identifiant unique de l'utilisateur.
+\item
+  \textbf{nom} : nom de famille de l'utilisateur.
+\item
+  \textbf{prenom} : prénom de l'utilisateur.
+\item
+  \textbf{email} : adresse électronique utilisée pour l'identification et la communication.
+\item
+  \textbf{role} : rôle attribué à l'utilisateur (administrateur, superviseur, président de bureau, assesseur, observateur). Il détermine les droits d'accès au système.
+\end{itemize}
+
+\subsection*{\texorpdfstring{c.~Entité \textbf{agent\_operation}}{c.~Entité agent\_operation}}\label{c.-entituxe9-agent_operation}
+\addcontentsline{toc}{subsection}{c.~Entité \textbf{agent\_operation}}
+
+L'entité \textbf{agent\_operation} associe les utilisateurs aux opérations de vote.
+
+\begin{itemize}
+\item
+  \textbf{id\_agent} : identifiant unique de l'affectation.
+\item
+  \textbf{id\_operation} : identifiant de l'opération de vote.
+\item
+  \textbf{id\_utilisateur} : identifiant de l'utilisateur affecté.
+\item
+  \textbf{fonction} : fonction exercée lors de l'opération (président, assesseur, scrutateur, observateur).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{4. Déroulement du vote}\label{duxe9roulement-du-vote}
+\addcontentsline{toc}{section}{4. Déroulement du vote}
+
+\subsection*{\texorpdfstring{a. Entité \textbf{bureau\_vote}}{a. Entité bureau\_vote}}\label{a.-entituxe9-bureau_vote}
+\addcontentsline{toc}{subsection}{a. Entité \textbf{bureau\_vote}}
+
+L'entité \textbf{bureau\_vote} représente l'unité opérationnelle du scrutin.
+
+\begin{itemize}
+\item
+  \textbf{id\_bureau} : identifiant unique du bureau de vote.
+\item
+  \textbf{id\_centre} : identifiant du centre auquel le bureau appartient.
+\item
+  \textbf{code\_bureau} : code officiel et unique du bureau.
+\item
+  \textbf{etat} : état du bureau (fermé, ouvert, en dépouillement, validé).
+\end{itemize}
+
+\subsection*{\texorpdfstring{b. Entité \textbf{operation vote}}{b. Entité operation vote}}\label{b.-entituxe9-operation-vote}
+\addcontentsline{toc}{subsection}{b. Entité \textbf{operation vote}}
+
+L'entité \textbf{operation vote} décrit le déroulement du scrutin dans un bureau.
+
+\begin{itemize}
+\item
+  \textbf{id\_operation} : identifiant unique de l'opération de vote.
+\item
+  \textbf{id\_bureau} : bureau de vote concerné.
+\item
+  \textbf{id\_election} : élection concernée.
+\item
+  \textbf{heure\_ouverture} : heure d'ouverture du bureau.
+\item
+  \textbf{heure\_fermeture} : heure de fermeture du bureau.
+\item
+  \textbf{statut} : état de l'opération (programmée, en cours, clôturée, validée).
+\end{itemize}
+
+\subsection*{\texorpdfstring{c.~Entité \textbf{election}}{c.~Entité election}}\label{c.-entituxe9-election}
+\addcontentsline{toc}{subsection}{c.~Entité \textbf{election}}
+
+L'entité \textbf{election} Représente une élection programmée dans le système.
+
+\begin{itemize}
+\item
+  \textbf{id\_election} : Identifiant unique de l'élection.
+\item
+  \textbf{type\_election} : Type de l'élection
+\item
+  \textbf{date\_election} : Date prévue pour l'élection.
+\item
+  \textbf{statut} : État de l'élection .
+\end{itemize}
+
+\subsection*{\texorpdfstring{d.~Entité \textbf{participation}}{d.~Entité participation}}\label{d.-entituxe9-participation}
+\addcontentsline{toc}{subsection}{d.~Entité \textbf{participation}}
+
+L'entité \textbf{participation} permet de suivre la participation effective des électeurs.
+
+\begin{itemize}
+\item
+  \textbf{id\_participation} : identifiant unique de la participation.
+\item
+  \textbf{id\_electeur} : identifiant de l'électeur concerné.
+\item
+  \textbf{a\_vote} : indique si l'électeur a effectivement voté ou non.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{5. Résultats et incidents}\label{ruxe9sultats-et-incidents}
+\addcontentsline{toc}{section}{5. Résultats et incidents}
+
+\subsection*{\texorpdfstring{a. Entité \textbf{document}}{a. Entité document}}\label{a.-entituxe9-document}
+\addcontentsline{toc}{subsection}{a. Entité \textbf{document}}
+
+L'entité \textbf{document} permet de gérer les fichiers et pièces justificatives liés aux incidents.
+
+\begin{itemize}
+\item
+  \textbf{id\_document} : identifiant unique du document.
+\item
+  \textbf{id\_incident} : identifiant de l'incident auquel le document est rattaché.
+\item
+  \textbf{type\_document} : type de document (procès-verbal, rapport, liste d'émargement, autre).
+\item
+  \textbf{nom\_fichier} : nom du fichier stocké dans le système.
+\end{itemize}
+
+\subsection*{\texorpdfstring{b. Entité \textbf{incident}}{b. Entité incident}}\label{b.-entituxe9-incident}
+\addcontentsline{toc}{subsection}{b. Entité \textbf{incident}}
+
+L'entité \textbf{incident} permet d'enregistrer les événements anormaux survenus lors du processus électoral.
+
+\begin{itemize}
+\item
+  \textbf{id\_incident} : identifiant unique de l'incident.
+\item
+  \textbf{id\_declarant} : identifiant de l'utilisateur ayant déclaré l'incident.
+\item
+  \textbf{type\_incident} : nature de l'incident (retard, matériel, sécurité, fraude, etc.).
+\item
+  \textbf{gravite} : niveau de gravité de l'incident (faible, moyenne, élevée, critique).
+\item
+  \textbf{date\_heure} : date et heure de survenue ou de déclaration de l'incident.
+\end{itemize}
+
+\subsection*{\texorpdfstring{c.~Entité \textbf{resultat consolide}}{c.~Entité resultat consolide}}\label{c.-entituxe9-resultat-consolide}
+\addcontentsline{toc}{subsection}{c.~Entité \textbf{resultat consolide}}
+
+L'entité \textbf{resultat consolide} permet l'agrégation des résultats à différents niveaux.
+
+\begin{itemize}
+\item
+  \textbf{id\_consolide} : identifiant unique du résultat consolidé.
+\item
+  \textbf{id\_candidature} : candidature concernée.
+\item
+  \textbf{niveau} : niveau de consolidation (bureau, commune, département, région, national).
+\item
+  \textbf{total\_voix} : nombre total de voix obtenues après consolidation.
+\end{itemize}
+
+\subsection*{\texorpdfstring{d.~Entité \textbf{resultat bureau}}{d.~Entité resultat bureau}}\label{d.-entituxe9-resultat-bureau}
+\addcontentsline{toc}{subsection}{d.~Entité \textbf{resultat bureau}}
+
+L'entité \textbf{resultat bureau} enregistre les résultats issus d'un bureau de vote.
+
+\begin{itemize}
+\item
+  \textbf{id\_resultat} : identifiant unique du résultat.
+\item
+  \textbf{id\_operation} : opération de vote concernée.
+\item
+  \textbf{nb\_voix} : nombre de voix comptabilisées.
+\end{itemize}
+
+\chapter*{IV. Jeux de requêtes SQL}\label{iv.-jeux-de-requuxeates-sql}
+\addcontentsline{toc}{chapter}{IV. Jeux de requêtes SQL}
+
+Le projet propose 30 requêtes SQL réparties en trois catégories :
+
+\section*{1. Requêtes simples}\label{requuxeates-simples}
+\addcontentsline{toc}{section}{1. Requêtes simples}
+
+\subsection*{1.1 Requête 1 -- Liste des régions}\label{requuxeate-1-liste-des-ruxe9gions}
+\addcontentsline{toc}{subsection}{1.1 Requête 1 -- Liste des régions}
+
+Cette requête affiche l'ensemble des régions enregistrées.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*} \KeywordTok{FROM}\NormalTok{ region;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.2 Requête 2 -- Départements d'une région donnée}\label{requuxeate-2-duxe9partements-dune-ruxe9gion-donnuxe9e}
+\addcontentsline{toc}{subsection}{1.2 Requête 2 -- Départements d'une région donnée}
+
+Elle permet d'obtenir les départements appartenant à une région précise.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ departement}
+\KeywordTok{WHERE}\NormalTok{ id\_region }\OperatorTok{=} \DecValTok{1}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.3 Requête 3 -- Communes d'un département donné}\label{requuxeate-3-communes-dun-duxe9partement-donnuxe9}
+\addcontentsline{toc}{subsection}{1.3 Requête 3 -- Communes d'un département donné}
+
+Cette requête liste les communes rattachées à un département spécifique.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ commune}
+\KeywordTok{WHERE}\NormalTok{ id\_departement }\OperatorTok{=} \DecValTok{2}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.4 Requête 4 -- Liste des bureaux de vote}\label{requuxeate-4-liste-des-bureaux-de-vote}
+\addcontentsline{toc}{subsection}{1.4 Requête 4 -- Liste des bureaux de vote}
+
+Elle affiche tous les bureaux de vote existants.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ bureau\_vote;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.5 Requête 5 -- Électeurs d'un bureau précis}\label{requuxeate-5-uxe9lecteurs-dun-bureau-pruxe9cis}
+\addcontentsline{toc}{subsection}{1.5 Requête 5 -- Électeurs d'un bureau précis}
+
+Cette requête permet de consulter les électeurs affectés à un bureau de vote donné.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ electeur}
+\KeywordTok{WHERE}\NormalTok{ id\_bureau }\OperatorTok{=} \DecValTok{5}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.6 Requête 6 -- Liste des élections}\label{requuxeate-6-liste-des-uxe9lections}
+\addcontentsline{toc}{subsection}{1.6 Requête 6 -- Liste des élections}
+
+Elle affiche toutes les élections organisées ou programmées.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ election;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.7 Requête 7 -- Liste des candidats}\label{requuxeate-7-liste-des-candidats}
+\addcontentsline{toc}{subsection}{1.7 Requête 7 -- Liste des candidats}
+
+Cette requête affiche l'ensemble des candidats enregistrés.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ candidat;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.8 Requête 8 -- Liste des partis politiques}\label{requuxeate-8-liste-des-partis-politiques}
+\addcontentsline{toc}{subsection}{1.8 Requête 8 -- Liste des partis politiques}
+
+Elle permet de consulter tous les partis politiques existants.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ parti;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.9 Requête 9 -- Liste des incidents}\label{requuxeate-9-liste-des-incidents}
+\addcontentsline{toc}{subsection}{1.9 Requête 9 -- Liste des incidents}
+
+Cette requête affiche tous les incidents déclarés lors du processus électoral.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ incident;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{1.10 Requête 10 -- Liste des documents}\label{requuxeate-10-liste-des-documents}
+\addcontentsline{toc}{subsection}{1.10 Requête 10 -- Liste des documents}
+
+Elle permet d'afficher tous les documents associés aux incidents.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{*}
+\KeywordTok{FROM}\NormalTok{ document;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{2. Requêtes intermédiaires}\label{requuxeates-intermuxe9diaires}
+\addcontentsline{toc}{section}{2. Requêtes intermédiaires}
+
+\subsection*{2.1 Requête 1 -- Nombre de départements par région}\label{requuxeate-1-nombre-de-duxe9partements-par-ruxe9gion}
+\addcontentsline{toc}{subsection}{2.1 Requête 1 -- Nombre de départements par région}
+
+Elle calcule le nombre de départements dans chaque région.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_region, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{) }\KeywordTok{AS}\NormalTok{ nb\_departements}
+\KeywordTok{FROM}\NormalTok{ departement}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_region;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.2 Requête 2 -- Nombre de communes par département}\label{requuxeate-2-nombre-de-communes-par-duxe9partement}
+\addcontentsline{toc}{subsection}{2.2 Requête 2 -- Nombre de communes par département}
+
+Cette requête compte les communes par département.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_departement, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{) }\KeywordTok{AS}\NormalTok{ nb\_communes}
+\KeywordTok{FROM}\NormalTok{ commune}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_departement;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.3 Requête 3 -- Nombre d'électeurs par bureau}\label{requuxeate-3-nombre-duxe9lecteurs-par-bureau}
+\addcontentsline{toc}{subsection}{2.3 Requête 3 -- Nombre d'électeurs par bureau}
+
+Elle permet d'obtenir le nombre d'électeurs affectés à chaque bureau de vote.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_bureau, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{) }\KeywordTok{AS}\NormalTok{ nb\_electeurs}
+\KeywordTok{FROM}\NormalTok{ electeur}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_bureau;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.4 Requête 4 -- Nombre de candidats par parti}\label{requuxeate-4-nombre-de-candidats-par-parti}
+\addcontentsline{toc}{subsection}{2.4 Requête 4 -- Nombre de candidats par parti}
+
+Cette requête calcule le nombre de candidats affiliés à chaque parti.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_parti, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{) }\KeywordTok{AS}\NormalTok{ nb\_candidats}
+\KeywordTok{FROM}\NormalTok{ candidat}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_parti;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.5 Requête 5 -- Nombre de candidatures par élection}\label{requuxeate-5-nombre-de-candidatures-par-uxe9lection}
+\addcontentsline{toc}{subsection}{2.5 Requête 5 -- Nombre de candidatures par élection}
+
+Elle mesure le nombre de candidatures déposées pour chaque élection.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_election, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{) }\KeywordTok{AS}\NormalTok{ nb\_candidatures}
+\KeywordTok{FROM}\NormalTok{ candidature}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_election;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.6 Requête 6 -- Nombre d'incidents par bureau}\label{requuxeate-6-nombre-dincidents-par-bureau}
+\addcontentsline{toc}{subsection}{2.6 Requête 6 -- Nombre d'incidents par bureau}
+
+Cette requête permet d'identifier les bureaux les plus incidentés.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_bureau, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{) }\KeywordTok{AS}\NormalTok{ nb\_incidents}
+\KeywordTok{FROM}\NormalTok{ incident}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_bureau;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.7 Requête 7 -- Total des voix par opération de vote}\label{requuxeate-7-total-des-voix-par-opuxe9ration-de-vote}
+\addcontentsline{toc}{subsection}{2.7 Requête 7 -- Total des voix par opération de vote}
+
+Elle calcule le total des voix enregistrées dans chaque opération de vote.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_operation, }\FunctionTok{SUM}\NormalTok{(nb\_voix) }\KeywordTok{AS}\NormalTok{ total\_voix}
+\KeywordTok{FROM}\NormalTok{ resultat\_bureau}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_operation;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.8 Requête 8 -- Répartition des élections par statut}\label{requuxeate-8-ruxe9partition-des-uxe9lections-par-statut}
+\addcontentsline{toc}{subsection}{2.8 Requête 8 -- Répartition des élections par statut}
+
+Cette requête permet d'analyser la distribution des élections selon leur statut.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ statut, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{)}
+\KeywordTok{FROM}\NormalTok{ election}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ statut;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.9 Requête 9 -- Répartition des incidents par type}\label{requuxeate-9-ruxe9partition-des-incidents-par-type}
+\addcontentsline{toc}{subsection}{2.9 Requête 9 -- Répartition des incidents par type}
+
+Elle permet d'identifier les types d'incidents les plus fréquents.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ type\_incident, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{)}
+\KeywordTok{FROM}\NormalTok{ incident}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ type\_incident;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{2.10 Requête 10 -- Nombre de centres par commune}\label{requuxeate-10-nombre-de-centres-par-commune}
+\addcontentsline{toc}{subsection}{2.10 Requête 10 -- Nombre de centres par commune}
+
+Cette requête calcule le nombre de centres de vote par commune.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ id\_commune, }\FunctionTok{COUNT}\NormalTok{(}\OperatorTok{*}\NormalTok{)}
+\KeywordTok{FROM}\NormalTok{ centre}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ id\_commune;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{3. Requêtes avancées}\label{requuxeates-avancuxe9es}
+\addcontentsline{toc}{section}{3. Requêtes avancées}
+
+Ces requêtes combinent plusieurs tables afin de produire des analyses transversales.
+
+\subsection*{3.1 Requête 1 -- Total des voix par région}\label{requuxeate-1-total-des-voix-par-ruxe9gion}
+\addcontentsline{toc}{subsection}{3.1 Requête 1 -- Total des voix par région}
+
+Elle calcule le nombre total de voix obtenues dans chaque région.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ r.nom\_region, }\FunctionTok{SUM}\NormalTok{(rb.nb\_voix) }\KeywordTok{AS}\NormalTok{ total\_voix}
+\KeywordTok{FROM}\NormalTok{ resultat\_bureau rb}
+\KeywordTok{JOIN}\NormalTok{ operation\_vote ov }\KeywordTok{ON}\NormalTok{ rb.id\_operation }\OperatorTok{=}\NormalTok{ ov.id\_operation}
+\KeywordTok{JOIN}\NormalTok{ bureau\_vote bv }\KeywordTok{ON}\NormalTok{ ov.id\_bureau }\OperatorTok{=}\NormalTok{ bv.id\_bureau}
+\KeywordTok{JOIN}\NormalTok{ centre c }\KeywordTok{ON}\NormalTok{ bv.id\_centre }\OperatorTok{=}\NormalTok{ c.id\_centre}
+\KeywordTok{JOIN}\NormalTok{ commune co }\KeywordTok{ON}\NormalTok{ c.id\_commune }\OperatorTok{=}\NormalTok{ co.id\_commune}
+\KeywordTok{JOIN}\NormalTok{ departement d }\KeywordTok{ON}\NormalTok{ co.id\_departement }\OperatorTok{=}\NormalTok{ d.id\_departement}
+\KeywordTok{JOIN}\NormalTok{ region r }\KeywordTok{ON}\NormalTok{ d.id\_region }\OperatorTok{=}\NormalTok{ r.id\_region}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ r.nom\_region;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.2 Requête 2 -- Classement des candidats par nombre de voix}\label{requuxeate-2-classement-des-candidats-par-nombre-de-voix}
+\addcontentsline{toc}{subsection}{3.2 Requête 2 -- Classement des candidats par nombre de voix}
+
+Elle établit le classement des candidats selon le total des voix obtenues.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ c.nom, c.prenom, }\FunctionTok{SUM}\NormalTok{(rc.total\_voix) }\KeywordTok{AS}\NormalTok{ voix\_totales}
+\KeywordTok{FROM}\NormalTok{ resultat\_consolide rc}
+\KeywordTok{JOIN}\NormalTok{ candidature ca }\KeywordTok{ON}\NormalTok{ rc.id\_candidature }\OperatorTok{=}\NormalTok{ ca.id\_candidature}
+\KeywordTok{JOIN}\NormalTok{ candidat c }\KeywordTok{ON}\NormalTok{ ca.id\_candidat }\OperatorTok{=}\NormalTok{ c.id\_candidat}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ c.nom, c.prenom}
+\KeywordTok{ORDER} \KeywordTok{BY}\NormalTok{ voix\_totales }\KeywordTok{DESC}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.3 Requête 3 -- Nombre d'électeurs par bureau}\label{requuxeate-3-nombre-duxe9lecteurs-par-bureau-1}
+\addcontentsline{toc}{subsection}{3.3 Requête 3 -- Nombre d'électeurs par bureau}
+
+Cette requête permet d'identifier la charge électorale de chaque bureau.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ bv.code\_bureau, }\FunctionTok{COUNT}\NormalTok{(e.id\_electeur) }\KeywordTok{AS}\NormalTok{ nb\_electeurs}
+\KeywordTok{FROM}\NormalTok{ bureau\_vote bv}
+\KeywordTok{LEFT} \KeywordTok{JOIN}\NormalTok{ electeur e }\KeywordTok{ON}\NormalTok{ bv.id\_bureau }\OperatorTok{=}\NormalTok{ e.id\_bureau}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ bv.code\_bureau;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.4 Requête 4 -- Total des voix par parti politique}\label{requuxeate-4-total-des-voix-par-parti-politique}
+\addcontentsline{toc}{subsection}{3.4 Requête 4 -- Total des voix par parti politique}
+
+Elle calcule le nombre total de voix obtenues par chaque parti.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ p.nom\_parti, }\FunctionTok{SUM}\NormalTok{(rc.total\_voix) }\KeywordTok{AS}\NormalTok{ voix}
+\KeywordTok{FROM}\NormalTok{ resultat\_consolide rc}
+\KeywordTok{JOIN}\NormalTok{ candidature ca }\KeywordTok{ON}\NormalTok{ rc.id\_candidature }\OperatorTok{=}\NormalTok{ ca.id\_candidature}
+\KeywordTok{JOIN}\NormalTok{ candidat c }\KeywordTok{ON}\NormalTok{ ca.id\_candidat }\OperatorTok{=}\NormalTok{ c.id\_candidat}
+\KeywordTok{JOIN}\NormalTok{ parti p }\KeywordTok{ON}\NormalTok{ c.id\_parti }\OperatorTok{=}\NormalTok{ p.id\_parti}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ p.nom\_parti;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.5 Requête 5 -- Nombre d'incidents par région}\label{requuxeate-5-nombre-dincidents-par-ruxe9gion}
+\addcontentsline{toc}{subsection}{3.5 Requête 5 -- Nombre d'incidents par région}
+
+Cette requête analyse la répartition géographique des incidents.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ r.nom\_region, }\FunctionTok{COUNT}\NormalTok{(i.id\_incident) }\KeywordTok{AS}\NormalTok{ nb\_incidents}
+\KeywordTok{FROM}\NormalTok{ incident i}
+\KeywordTok{JOIN}\NormalTok{ utilisateur u }\KeywordTok{ON}\NormalTok{ i.id\_declarant }\OperatorTok{=}\NormalTok{ u.id\_utilisateur}
+\KeywordTok{JOIN}\NormalTok{ region r }\KeywordTok{ON}\NormalTok{ u.id\_region }\OperatorTok{=}\NormalTok{ r.id\_region}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ r.nom\_region;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.6 Requête 6 -- Nombre de bureaux par type d'élection}\label{requuxeate-6-nombre-de-bureaux-par-type-duxe9lection}
+\addcontentsline{toc}{subsection}{3.6 Requête 6 -- Nombre de bureaux par type d'élection}
+
+Elle permet d'identifier l'ampleur logistique de chaque type d'élection.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ e.type\_election, }\FunctionTok{COUNT}\NormalTok{(}\KeywordTok{DISTINCT}\NormalTok{ ov.id\_bureau) }\KeywordTok{AS}\NormalTok{ nb\_bureaux}
+\KeywordTok{FROM}\NormalTok{ election e}
+\KeywordTok{JOIN}\NormalTok{ operation\_vote ov }\KeywordTok{ON}\NormalTok{ e.id\_election }\OperatorTok{=}\NormalTok{ ov.id\_election}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ e.type\_election;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.7 Requête 7 -- Candidats validés}\label{requuxeate-7-candidats-validuxe9s}
+\addcontentsline{toc}{subsection}{3.7 Requête 7 -- Candidats validés}
+
+Cette requête affiche les candidats dont la candidature a été validée.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ c.nom, c.prenom}
+\KeywordTok{FROM}\NormalTok{ candidat c}
+\KeywordTok{JOIN}\NormalTok{ candidature ca }\KeywordTok{ON}\NormalTok{ c.id\_candidat }\OperatorTok{=}\NormalTok{ ca.id\_candidat}
+\KeywordTok{WHERE}\NormalTok{ ca.statut }\OperatorTok{=} \StringTok{\textquotesingle{}Validée\textquotesingle{}}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.8 Requête 8 -- Durée des opérations de vote par bureau}\label{requuxeate-8-duruxe9e-des-opuxe9rations-de-vote-par-bureau}
+\addcontentsline{toc}{subsection}{3.8 Requête 8 -- Durée des opérations de vote par bureau}
+
+Elle calcule la durée effective du vote pour chaque bureau.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ bv.code\_bureau, ov.heure\_fermeture }\OperatorTok{{-}}\NormalTok{ ov.heure\_ouverture }\KeywordTok{AS}\NormalTok{ duree\_vote}
+\KeywordTok{FROM}\NormalTok{ operation\_vote ov}
+\KeywordTok{JOIN}\NormalTok{ bureau\_vote bv }\KeywordTok{ON}\NormalTok{ ov.id\_bureau }\OperatorTok{=}\NormalTok{ bv.id\_bureau;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.9 Requête 9 -- Régions sans département}\label{requuxeate-9-ruxe9gions-sans-duxe9partement}
+\addcontentsline{toc}{subsection}{3.9 Requête 9 -- Régions sans département}
+
+Cette requête identifie les régions ne contenant aucun département.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ nom\_region}
+\KeywordTok{FROM}\NormalTok{ region}
+\KeywordTok{WHERE}\NormalTok{ id\_region }\KeywordTok{NOT} \KeywordTok{IN}\NormalTok{ (}
+\KeywordTok{SELECT} \KeywordTok{DISTINCT}\NormalTok{ d.id\_region}
+\KeywordTok{FROM}\NormalTok{ departement d}
+\NormalTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{3.10 Requête 10 -- Partis sans candidat}\label{requuxeate-10-partis-sans-candidat}
+\addcontentsline{toc}{subsection}{3.10 Requête 10 -- Partis sans candidat}
+
+Elle permet d'identifier les partis n'ayant présenté aucun candidat.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}\NormalTok{ p.nom\_parti}
+\KeywordTok{FROM}\NormalTok{ parti p}
+\KeywordTok{LEFT} \KeywordTok{JOIN}\NormalTok{ candidat c }\KeywordTok{ON}\NormalTok{ p.id\_parti }\OperatorTok{=}\NormalTok{ c.id\_parti}
+\KeywordTok{WHERE}\NormalTok{ c.id\_candidat }\KeywordTok{IS} \KeywordTok{NULL}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+En supplément, à l'aide de Figma nous avons pu produire une interface graphique qui sera travaillée au fil du temps. Le lien vers cette dernière est le suivant :
+
+\href{https://reply-tux-99717261.figma.site/}{Voir le prototype Figma}
+
+\chapter*{Conclusion}\label{conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+
+Ce projet a permis de concevoir une plateforme de gestion des élections reposant sur une analyse fonctionnelle rigoureuse et une modélisation structurée des données. L'ensemble du cycle électoral a été pris en compte, depuis l'organisation des scrutins jusqu'à la consolidation et l'archivage des résultats, en intégrant les acteurs, les électeurs, le découpage administratif, les opérations de vote, les incidents et les documents officiels.
+
+La modélisation réalisée selon la méthode MERISE a conduit à un Modèle Conceptuel de Données cohérent et fidèle à la réalité du processus électoral. Sa traduction en un Modèle Physique de Données relationnel garantit la cohérence, la fiabilité et la sécurité des informations stockées, tout en facilitant l'analyse et la production de résultats à différents niveaux territoriaux.
+
+Au-delà de l'aspect technique, cette plateforme constitue un outil stratégique pour la modernisation de la gouvernance électorale. Elle renforce la transparence, la traçabilité et la confiance dans le processus électoral, tout en offrant des perspectives d'évolution vers des solutions numériques plus avancées et innovantes.
+
+  \bibliography{book.bib,packages.bib}
+
+\end{document}
